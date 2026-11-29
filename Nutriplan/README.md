@@ -2,6 +2,8 @@
 
 Documento técnico do NutriPlan, aplicação local de Pesquisa Operacional para formular dietas de bovinos leiteiros com o motor RuFaS e as exigências NASEM 2021.
 
+> **Guia rápido de uso:** [GUIA_USO.md](GUIA_USO.md) — como iniciar, preencher o animal, calcular a dieta, usar sensibilidade e comparação.
+
 **Estado documentado:** novembro de 2026.
 
 ## 1. Visão geral
