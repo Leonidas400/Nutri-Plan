@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nutriplan"
+version = "0.1.0"
+description = "NutriPlan - local ration optimization UI over RuFaS and NASEM 2021"
+readme = "README.md"
+requires-python = ">=3.12, <3.14"
+dependencies = [
+    "numpy==2.2.0",
+    "pulp>=2.9,<4",
+]
+
+[tool.setuptools]
+packages = ["services"]
