@@ -1,0 +1,26 @@
+# Ambientes locais
+venv/
+.venv/
+.venv*/
+.local-tools/
+
+# Build e empacotamento
+build/
+dist/
+*.egg-info/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Configuração local
+nutriplan.config.json
+
+# Logs e sistema
+*.log
+.DS_Store
+
+# Caches de teste
+.pytest_cache/
+.coverage
