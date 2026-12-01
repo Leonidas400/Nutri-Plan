@@ -401,9 +401,30 @@ function translateFeedName(name) {
 </section>
 <section id="methodology-optimization" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-optimization">
   <h2 id="methodology-title-optimization">Formulação do LP</h2>
-  <p>Para cada alimento i, xᵢ é a quantidade em kg de matéria seca por animal/dia, pᵢ é o preço por kg de matéria natural, dᵢ = MSᵢ(%)/100 é a fração de matéria seca e qᵢ = xᵢ/dᵢ é a quantidade em kg de matéria natural por animal/dia. A participação na dieta é 100 × xᵢ ÷ Σxᵢ.</p>
-  <p class="method-equation" translate="no">dᵢ = MSᵢ / 100     cᵢ = pᵢ / dᵢ     qᵢ = xᵢ / dᵢ</p>
+  <p>O LP trabalha com quantidades em kg de matéria seca (MS) por animal/dia. As fórmulas abaixo têm papéis diferentes: converter unidades, calcular a participação dos ingredientes e definir o custo que será minimizado.</p>
+  <h3>Conversões de unidade</h3>
+  <p><strong>Fração de matéria seca:</strong> converte o percentual de MS do alimento i para uma fração decimal.</p>
+  <p class="method-equation" translate="no">dᵢ = MSᵢ (%) / 100</p>
+  <p><strong>Custo por kg de matéria seca:</strong> converte o preço por kg natural pᵢ para o preço por kg MS cᵢ.</p>
+  <p class="method-equation" translate="no">cᵢ = pᵢ / dᵢ</p>
+  <p><strong>Quantidade em matéria natural:</strong> converte a quantidade xᵢ, escolhida em kg MS, para kg do alimento como fornecido.</p>
+  <p class="method-equation" translate="no">qᵢ = xᵢ / dᵢ</p>
+  <p><strong>Participação na dieta:</strong> mostra que porcentagem da MS total vem do alimento i. É uma descrição da composição, não a função de custo.</p>
+  <p class="method-equation" translate="no">Participaçãoᵢ (%) = 100 × xᵢ / Σᵢ xᵢ</p>
+  <p><strong>Legenda:</strong> i identifica o alimento; MSᵢ (%) é seu percentual de matéria seca; dᵢ é a fração de MS; pᵢ é o preço por kg natural; cᵢ é o custo por kg MS; xᵢ é a quantidade em kg MS/animal/dia; qᵢ é a quantidade em kg natural/animal/dia; Σᵢ xᵢ é a MS total da dieta. O fator 100 converte a fração em porcentagem.</p>
+  <h3>Função objetivo: minimizar o custo</h3>
+  <p>O solver escolhe as quantidades xᵢ para obter o menor custo total diário, respeitando as restrições nutricionais e os limites dos ingredientes.</p>
   <p class="method-equation" translate="no">min C(x) = Σᵢ cᵢ xᵢ</p>
+  <ul>
+    <li><strong>min</strong>: indica que o solver procura o menor valor possível;</li>
+    <li><strong>C(x)</strong>: custo total da dieta por animal/dia, na moeda dos preços informados;</li>
+    <li><strong>x</strong>: conjunto das quantidades de todos os alimentos escolhidos;</li>
+    <li><strong>Σᵢ</strong>: soma a contribuição de cada alimento i;</li>
+    <li><strong>i</strong>: índice que identifica um alimento;</li>
+    <li><strong>cᵢ</strong>: custo do alimento i por kg de matéria seca;</li>
+    <li><strong>xᵢ</strong>: quantidade do alimento i em kg MS por animal/dia;</li>
+    <li><strong>cᵢ xᵢ</strong>: custo diário do alimento i; a soma desses custos forma C(x).</li>
+  </ul>
   <p>Restrições lineares do LP:</p>
   <ul>
     <li class="method-equation" translate="no">Σᵢ xᵢ ≥ 0,70 DMI_req</li>
@@ -421,24 +442,31 @@ function translateFeedName(name) {
     <li class="method-equation" translate="no">Σᵢ a_MPleite,i xᵢ + b_MPleite ≥ milk_ref</li>
     <li class="method-equation" translate="no">lᵢ ≤ xᵢ ≤ uᵢ</li>
   </ul>
+  <p><strong>Legenda das restrições:</strong> Σᵢ soma todos os alimentos; xᵢ é a quantidade do alimento i em kg MS/animal/dia; DMI_req é o consumo de MS requerido pelo RuFaS (kg/dia); 0,70 e 1,30 definem os limites de 70% e 130% desse consumo. NEL é energia líquida (Mcal/dia), MP é proteína metabolizável (g/dia), Ca é cálcio (g/dia), P é fósforo (g/dia) e milk_ref é a produção atual de leite usada como piso (kg/dia). O índice req indica exigência. a_NEL,i, a_MP,i, a_Ca,i e a_P,i são coeficientes por ingrediente; b representa o termo constante da linearização. NDFᵢ, ForNDFᵢ e Fatᵢ são as frações de FDN total, FDN de forragem e gordura do ingrediente na MS; os limites 0,25, 0,45, 0,15 e 0,07 correspondem a 25%, 45%, 15% e 7%. a_ME,i e a_MPleite,i, com seus termos b, são coeficientes linearizados das rotas de energia e proteína para leite. lᵢ e uᵢ são as inclusões mínima e máxima do ingrediente; ≥ significa “maior ou igual” e ≤ “menor ou igual”.</p>
   <p>Cálcio, fósforo, FDN, FDN de forragem, gordura e consumo de MS usam coeficientes exatos da composição. Energia líquida, proteína metabolizável e tetos de leite usam coeficientes linearizados, como descrito na seção do solver.</p>
 </section>
 <section id="methodology-solver" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-solver">
   <h2 id="methodology-title-solver">Solver linear: PuLP/CBC e SLP</h2>
-  <p>O modelo é escrito com PuLP e resolvido pelo CBC. Como energia e proteína dependem da dieta de forma não linear, o NutriPlan usa SLP (programação linear sucessiva): lineariza as funções em torno da dieta de referência, resolve o LP e reavalia a solução com as funções exatas do RuFaS.</p>
+  <p><strong>PuLP</strong> monta o problema matemático e <strong>CBC</strong> encontra a solução de cada problema linear. Energia e proteína, porém, variam de forma não linear com a dieta. Para lidar com isso, o NutriPlan usa SLP: aproxima essas funções localmente por retas, resolve o LP e depois confere a dieta com os cálculos exatos do RuFaS.</p>
+  <h3>1. Aproximação local das funções nutricionais</h3>
+  <p>A primeira equação substitui temporariamente uma função não linear f(x) por uma aproximação linear perto da dieta de referência x₀. O resultado pode ser escrito como a soma das contribuições de cada ingrediente mais um termo constante.</p>
   <p class="method-equation" translate="no">f(x) ≈ f(x₀) + ∇f(x₀)·(x − x₀) = Σᵢ aᵢ xᵢ + b</p>
+  <p><strong>Legenda:</strong> f(x) é a função nutricional não linear avaliada para a dieta x; x₀ é a dieta de referência; ≈ significa “aproximadamente”; ∇f(x₀) é o gradiente, isto é, o conjunto das inclinações da função nesse ponto; · indica o produto entre esses coeficientes e a variação da dieta. Na forma à direita, aᵢ é a inclinação associada ao ingrediente i e b é o termo constante da aproximação.</p>
+  <p><strong>Como obter os coeficientes:</strong> o solver altera um ingrediente por vez em torno da dieta de referência. A diferença entre os resultados estima a inclinação aᵢ; o termo b ajusta a reta para que passe pelo ponto de referência.</p>
   <p class="method-equation" translate="no">aᵢ = [f(x₀ + h eᵢ) − f(x₀ − h eᵢ)] / (2h)     b = f(x₀) − Σᵢ aᵢ x₀ᵢ</p>
-  <p>Algoritmo:</p>
+  <p><strong>Legenda:</strong> h é um pequeno passo de variação; eᵢ é o vetor que altera apenas o ingrediente i; x₀ᵢ é a quantidade desse ingrediente na dieta de referência; f(x₀ ± h eᵢ) são os valores da função após aumentar ou diminuir essa quantidade. A diferença dividida por 2h estima a inclinação aᵢ; b ajusta a aproximação para coincidir com f(x₀). Essa aproximação é usada para energia líquida, proteína metabolizável e as duas rotas do piso de leite.</p>
+  <h3>2. Ciclo de otimização e conferência</h3>
   <ol>
-    <li>partir da dieta anterior ou de uma alocação inicial dentro dos limites;</li>
-    <li>calcular a FDN da dieta e as exigências NASEM;</li>
-    <li>linearizar NEL, MP e os dois tetos de leite;</li>
-    <li>resolver o LP com PuLP/CBC;</li>
-    <li>avaliar a solução com as restrições exatas, emissões e potencial de leite do RuFaS;</li>
-    <li>se o piso ou alguma restrição exata falhar, aplicar margem de segurança e resolver novamente;</li>
-    <li>atualizar a dieta de referência e repetir até convergir.</li>
+    <li><strong>Iniciar:</strong> usar a dieta anterior, se fornecida, ou criar uma distribuição inicial dentro dos limites dos ingredientes.</li>
+    <li><strong>Calcular contexto:</strong> obter a FDN da dieta e as exigências nutricionais NASEM.</li>
+    <li><strong>Linearizar:</strong> aproximar localmente energia líquida, proteína metabolizável e as duas rotas do piso de leite.</li>
+    <li><strong>Otimizar:</strong> PuLP/CBC resolve o LP para encontrar a dieta de menor custo que atende às restrições aproximadas.</li>
+    <li><strong>Validar:</strong> o RuFaS recalcula as restrições, emissões e potencial de leite com as funções exatas.</li>
+    <li><strong>Corrigir, se necessário:</strong> se a checagem exata falhar, aplicar uma margem de segurança e resolver novamente.</li>
+    <li><strong>Repetir:</strong> atualizar a dieta de referência e continuar até convergir ou atingir o limite de iterações.</li>
   </ol>
-  <p>Critérios: no máximo 10 iterações; convergência quando a maior variação em xᵢ for ≤ 10⁻³ kg MS ou a variação de custo for ≤ 10⁻⁴. A pós-checagem exige as 11 restrições, os limites de inclusão, a reconciliação do custo e o piso de leite. A margem de segurança é de 0,5% por tentativa, com até três novas tentativas.</p>
+  <h3>3. Critérios de parada e resultado</h3>
+  <p>O ciclo faz no máximo 10 iterações. Considera convergência se a maior mudança em uma quantidade xᵢ for ≤ 10⁻³ kg MS ou se a mudança no custo for ≤ 10⁻⁴. Antes de aceitar o resultado, confere as 11 restrições, os limites de inclusão, o custo e o piso de leite. Se for preciso, tenta novamente com margem de segurança de 0,5%, por até três tentativas.</p>
   <p>O LP fornece preços-sombra e custos reduzidos. Eles valem para a última linearização e não são uma prova de ótimo global do problema NASEM. O SLSQP do RuFaS não é o solver principal; ele é usado como referência na comparação.</p>
 </section>
 <section id="methodology-constraints" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-constraints">
@@ -465,11 +493,20 @@ function translateFeedName(name) {
 <section id="methodology-targets" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-targets">
   <h2 id="methodology-title-targets">Produção fixa e piso de leite</h2>
   <p>O problema tem uma única função objetivo: minimizar o custo da dieta. A produção atual informada na aba Animal é uma restrição rígida, não uma meta a maximizar. O sistema não testa níveis superiores de leite nem escolhe a “maior dieta viável”.</p>
-  <p>Para cada dieta candidata, o cálculo verifica o leite permitido pela própria ração. Se ele ficar abaixo da produção atual, a dieta é rejeitada. Assim, baratear a dieta nunca pode reduzir a produção de leite: quando o piso não é atendido, o resultado é inviável.</p>
+  <h3>1. Leite permitido pela energia líquida</h3>
+  <p>Esta rota calcula quanta energia sobra para produzir leite depois de atender às exigências de manutenção e às demais exigências que não são de lactação. Divide essa sobra pela energia necessária para produzir um kg de leite.</p>
   <p class="method-equation" translate="no">leite_NEL = (EL_oferta − exigências não lactantes) ÷ energia por kg de leite</p>
+  <p><strong>Legenda:</strong> leite_NEL é o leite permitido pela energia (kg/dia); EL_oferta é a energia líquida fornecida pela dieta (Mcal/dia); exigências não lactantes são a energia usada para as demais funções do animal; energia por kg de leite é a necessidade energética para produzir 1 kg de leite (Mcal/kg). A subtração deixa a energia disponível para lactação, e a divisão a converte em kg de leite/dia.</p>
+  <h3>2. Leite permitido pela proteína metabolizável</h3>
+  <p>Esta rota calcula a proteína metabolizável que sobra após as demandas não ligadas ao leite. O fator 0,69 representa a eficiência de conversão para proteína do leite; o denominador converte a concentração de proteína verdadeira do leite para gramas por kg.</p>
   <p class="method-equation" translate="no">leite_MP = (PM_oferta − PM não lactante) × 0,69 ÷ (proteína verdadeira % ÷ 100 × 1000)</p>
-  <p>O leite permitido é o menor valor entre as rotas de energia líquida (NEL) e proteína metabolizável (MP). A energia por kg de leite usa 0,0929 × gordura + (0,0547 ÷ 0,93) × proteína verdadeira + 0,0395 × lactose, em Mcal/kg. A eficiência de 0,69 converte proteína metabolizável em proteína do leite. O resultado é um teto do modelo NASEM 2021, não uma previsão biológica.</p>
-  <p>No LP, as duas rotas são linearizadas e entram como restrições ≥ milk_ref. A solução só é aceita depois da checagem exata do leite permitido pela dieta final. O solver nativo do RuFaS permanece disponível apenas como referência, também com produção fixa e a custo mínimo.</p>
+  <p><strong>Legenda:</strong> leite_MP é o leite permitido pela proteína metabolizável (kg/dia); PM_oferta é a proteína metabolizável fornecida pela dieta e PM não lactante é a parcela destinada às demais funções do animal (ambas em g/dia). 0,69 é a eficiência de conversão usada pelo modelo; proteína verdadeira % é o percentual de proteína verdadeira do leite; dividir por 100 converte o percentual em fração e multiplicar por 1000 expressa a proteína em g/kg de leite.</p>
+  <h3>3. Limite de produção e comparação com a produção atual</h3>
+  <p>O leite permitido pela dieta é o menor dos dois resultados: energia líquida ou proteína metabolizável. A energia por kg de leite é estimada pela composição do leite:</p>
+  <p class="method-equation" translate="no">Energia/kg leite = 0,0929 × gordura + (0,0547 ÷ 0,93) × proteína verdadeira + 0,0395 × lactose</p>
+  <p><strong>Legenda:</strong> Energia/kg leite é a energia contida em 1 kg de leite (Mcal/kg); gordura, proteína verdadeira e lactose são seus percentuais. Os fatores 0,0929, 0,0547, 0,93 e 0,0395 são constantes da equação usada pelo modelo; 0,93 corrige a conversão da proteína verdadeira. O resultado alimenta o cálculo de leite_NEL.</p>
+  <p>Gordura, proteína verdadeira e lactose são percentuais do leite; a energia resultante é em Mcal/kg. O leite permitido é um teto calculado pelo modelo NASEM 2021, não uma previsão direta da produção real. Para ser aceita, a dieta precisa permitir pelo menos a produção atual informada. No LP, as duas rotas entram como restrições ≥ milk_ref e a solução passa por uma checagem exata final do RuFaS. O solver nativo do RuFaS também mantém a produção fixa e minimiza custo.</p>
+  <p>Se qualquer rota indicar menos leite do que a produção atual, a dieta é inviável. O otimizador não pode barateá-la reduzindo a produção.</p>
   <p>Os resultados têm um seletor entre por animal e por rebanho. No escopo do rebanho, os valores são multiplicados pela quantidade de animais informada.</p>
 </section>
 <section id="methodology-stages" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-stages">
@@ -479,14 +516,18 @@ function translateFeedName(name) {
 </section>
 <section id="methodology-energy" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-energy">
   <h2 id="methodology-title-energy">Emissões e energia</h2>
+  <h3>1. FDN da dieta</h3>
   <p class="method-equation">FDN (%) = 100 × Σᵢ (xᵢ fᵢ) / Σᵢ xᵢ</p>
-  <p>fᵢ é a fração de FDN na matéria seca do ingrediente. Com dieta atual, a exigência proteica usa a FDN dessa dieta. O cálculo rejeita um valor manual divergente. Sem dieta atual, a FDN e a exigência proteica são recalculadas para cada dieta candidata.</p>
-  <p>Com os dois campos de emissões vazios, o RuFaS estima o metano entérico (g/dia) pelo método IPCC para lactantes, a partir do consumo e da energia bruta estimada da composição da candidata. Para o nitrogênio urinário (kg/dia), o modelo de excreção usa a diferença entre o nitrogênio total do esterco e o fecal, com o piso da equação nativa. Nessa rota, as estimativas de nitrogênio dependem do consumo e da proteína bruta.</p>
+  <p><strong>Legenda:</strong> xᵢ é a MS do ingrediente i na dieta (kg/dia); fᵢ é a fração de FDN dele; Σᵢ soma os ingredientes; 100 converte a fração calculada em porcentagem. A fórmula calcula a média ponderada de FDN da dieta, em percentual da MS. Com dieta atual, essa FDN é usada para calcular a exigência proteica e um valor manual divergente é rejeitado. Sem dieta atual, a FDN e a exigência proteica são recalculadas para cada dieta candidata.</p>
+  <h3>2. Estimativa das emissões</h3>
+  <p>Quando os dois campos de emissões ficam vazios, o RuFaS estima o metano entérico (g/dia) pelo método IPCC para lactantes, usando o consumo e a energia bruta estimada da dieta candidata. Também estima nitrogênio urinário (kg/dia) a partir da diferença entre nitrogênio total do esterco e nitrogênio fecal, respeitando o piso da equação nativa. Essa estimativa depende do consumo e da proteína bruta. Para substituir as estimativas, os dois valores devem ser informados juntos.</p>
+  <h3>3. Conversão da energia da dieta</h3>
+  <p>A energia digestível é ajustada pelas perdas de energia associadas ao metano e ao nitrogênio urinário para estimar energia metabolizável. Em seguida, aplica-se a eficiência de 0,66 para obter energia líquida.</p>
   <p class="method-equation">EM = ED − 13,28 × CH₄[kg/dia] − 0,0146 × N[g/dia]</p>
   <p class="method-equation">EL = 0,66 × EM</p>
-  <p>Nas equações, ED, EM e EL são energias digestível, metabolizável e líquida em Mcal/dia. O RuFaS calcula ED com a composição, a digestibilidade, o consumo, o peso e o amido. Subtrai as perdas de metano e urina antes de aplicar a eficiência de 0,66. O método converte o metano de g para kg e o nitrogênio urinário de kg para g.</p>
-  <p>Durante o SLP, metano e nitrogênio urinário ficam fixos na dieta de referência para manter o LP linear. Ao final, o RuFaS recalcula as emissões da dieta formulada; esses valores entram no potencial de leite e no resultado.</p>
-  <p>Para substituir as estimativas, informe os dois valores em conjunto. Os valores automáticos são recalculados para a dieta final. O cálculo usa as funções do RuFaS de forma isolada, sem simular um lote (Pen), sua evolução diária ou os demais módulos ambientais.</p>
+  <p><strong>Legenda:</strong> EM é energia metabolizável, ED é energia digestível e EL é energia líquida (todas em Mcal/dia); CH₄ é metano (kg/dia) e N é nitrogênio urinário (g/dia). Os fatores 13,28 e 0,0146 representam as conversões de perda de energia aplicadas pelo modelo; 0,66 é a eficiência de conversão de EM em EL. O modelo recebe metano em g/dia e nitrogênio urinário em kg/dia e converte as unidades para esta equação. A ED é calculada pelo RuFaS com composição, digestibilidade, consumo, peso e amido.</p>
+  <h3>4. Como as emissões entram na otimização</h3>
+  <p>Durante as iterações do SLP, metano e nitrogênio urinário ficam fixos nos valores da dieta de referência para manter o LP linear. Depois que a dieta é formulada, o RuFaS recalcula as emissões para a dieta final e esses valores entram na avaliação do potencial de leite e no resultado. O cálculo usa funções do RuFaS isoladamente; não simula um lote (Pen), sua evolução diária nem os demais módulos ambientais.</p>
 </section>
 <section id="methodology-sensitivity" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-sensitivity">
   <h2 id="methodology-title-sensitivity">Análise de sensibilidade</h2>
