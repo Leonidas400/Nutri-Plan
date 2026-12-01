@@ -97,7 +97,7 @@ O app tem seis abas:
 5. Na aba **Resultados**, confira:
    - custo/dia e custo/mês;
    - matéria seca ingerida;
-   - produção atual e leite permitido pela dieta;
+   - produção atual;
    - exigências, folgas e composição.
 
 ## 6. Exemplo demonstrativo Guelph
@@ -128,6 +128,10 @@ está funcionando.
 | Quantidade de animais | 1 |
 | Metano entérico / N urinário | deixar em branco |
 
+> **Peso adulto:** é o peso esperado na maturidade. Para vacas adultas, pode ser
+> igual ao peso corporal; informe o valor no campo. Para primeira lactação e
+> novilhas, use o peso adulto esperado ou a média adulta do rebanho.
+
 ### 6.2 Dieta automática
 
 Deixe a seleção de alimentos **vazia**. O motor usa o conjunto recomendado com
@@ -139,7 +143,6 @@ Valores esperados na interface:
 | --- | --- | --- |
 | Custo/dia | R$ 16,3311 | R$ 15,8675 |
 | DMI | 18,9469 kg MS/dia | 18,4356 kg MS/dia |
-| Leite permitido | 25,0620 kg/dia | 25,0620 kg/dia |
 
 A comparação mostra aproximadamente **+R$ 0,4635/dia (+2,92%)** para o LP.
 
@@ -181,15 +184,14 @@ O resultado pode incluir apenas um alimento; isso é permitido no solver linear.
 
 ## 8. Aba Resultados
 
-- **Custo e consumo:** custo/dia, kg ingeridos, matéria seca, produção atual e
-  leite permitido.
-- **Exigências nutricionais:** NEL, proteína metabolizável, cálcio, fósforo,
-  matéria seca e FDN.
-- **Detalhes técnicos:** restrições com mínimo, oferta, máximo e folga; emissões.
+- **Custo e consumo:** custo/dia, kg ingeridos, matéria seca e produção atual.
+- **Exigências e restrições:** tabela única com limite inferior, oferta, limite
+  superior e folga de cada nutriente.
+- **Emissões:** metano entérico e nitrogênio urinário.
 - **Composição:** participação na MS e quantidades por animal.
 
-O leite permitido deve ser maior ou igual à produção atual. Se não for, a dieta
-é rejeitada.
+O piso de leite é verificado internamente; se a dieta não mantiver a produção
+atual, ela é rejeitada.
 
 ## 9. Aba Sensibilidade
 

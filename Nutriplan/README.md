@@ -90,14 +90,17 @@ Reúne:
 - categoria animal;
 - subcategoria da lactação;
 - peso corporal;
-- quantidade de animais;
+- peso adulto;
+- escore de condição corporal;
 - dias em lactação;
 - ganho diário de novilha, quando aplicável;
 - gestação e dia de gestação;
+- intervalo entre partos;
+- alojamento e distância percorrida;
+- quantidade de animais;
 - produção atual;
 - composição do leite;
 - fósforo do módulo de processo;
-- parâmetros complementares;
 - emissões opcionais.
 
 A produção atual é a exigência e o piso da dieta. A FDN da dieta não é digitada: ela é derivada da ração formulada.
@@ -137,9 +140,9 @@ A tela mostra a solução encontrada pelo solver. O seletor no topo alterna entr
 
 Blocos exibidos:
 
-1. **Custo e consumo** — cards com custo/dia, kg ingeridos, matéria seca, produção atual e leite permitido pela dieta. Em estágios sem lactação, os cards de leite não aparecem.
-2. **Exigências nutricionais** — energia líquida, proteína metabolizável, cálcio, fósforo, matéria seca e FDN da dieta.
-3. **Detalhes técnicos** — restrições com mínimo exigido, oferta e máximo exigido; emissões com metano e nitrogênio urinário.
+1. **Custo e consumo** — cards com custo/dia, kg ingeridos, matéria seca e produção atual. Em estágios sem lactação, o card de produção não aparece.
+2. **Exigências e restrições** — tabela única com limite inferior, oferta, limite superior e folga de cada nutriente.
+3. **Emissões** — metano entérico e nitrogênio urinário.
 4. **Composição da dieta** — barras de participação na MS e tabela com kg/dia, kg MS/dia e % MS.
 
 Valores do rebanho são calculados como:
@@ -170,7 +173,7 @@ A aba Metodologia descreve a fundamentação NASEM/RuFaS, o modelo matemático, 
 | --- | --- | --- |
 | Categoria animal | — | Seleciona o modelo fisiológico e o grupo RuFaS. |
 | Peso corporal | kg | Manutenção, consumo, crescimento, minerais e emissões. |
-| Peso adulto | kg | Maturidade e crescimento relativo. |
+| Peso adulto | kg | Peso esperado na maturidade; usado em crescimento e maturidade. Para vacas adultas pode ser igual ao peso corporal. |
 | Escore de condição corporal | 1–5 | Estimativa de consumo e reservas. |
 | Dias em lactação | dias | Exigências de lactação. |
 | Dia de gestação | dias | Exigências de gestação. |
@@ -403,13 +406,13 @@ A comparação é diagnóstica: mostra diferenças entre o LP aproximado e o SLS
 
 ## 9. Resultados e interpretação
 
-O resultado principal é a solução de mínimo custo que mantém a produção atual. Para lactantes, a tela informa a produção de referência, o leite permitido pela dieta e a margem.
+O resultado principal é a solução de mínimo custo que mantém a produção atual. A tela de Resultados informa a produção de referência; o leite permitido pela dieta é usado internamente como piso e aparece nas abas Sensibilidade e Comparação.
 
 A tela de Resultados permite:
 
-- ver custo, consumo, matéria seca, produção atual e leite permitido;
+- ver custo, consumo, matéria seca e produção atual;
 - alternar entre animal e rebanho;
-- conferir exigências e restrições;
+- conferir exigências e restrições em uma tabela única;
 - ver a oferta de nutrientes;
 - conferir emissões estimadas;
 - analisar a composição da dieta;

@@ -461,33 +461,37 @@ function translateFeedName(name) {
           <fieldset class="profile-group" id="animalPrimaryFields">
             <legend class="profile-group-title"><span>Informações da vaca</span></legend>
             <div class="fields">
-              <div class="field" id="lactationPhaseField"><label for="lactationPhase">Subcategoria da lactação</label><select class="input" id="lactationPhase" name="lactation_subcategory" required><option value="" selected>Escolha uma fase</option><option value="fresh">Recém-parida</option><option value="early">Início da lactação</option><option value="mid">Meio da lactação</option><option value="late">Final da lactação</option></select></div>
               <div class="field"><label for="category">Categoria animal</label><select class="input" id="category" name="animal_category"><option value="first_lactation_cow" selected>Vaca de primeira lactação</option><option value="multiparous_lactating_cow">Vaca multípara</option><option value="heifer_I">Novilha I</option><option value="heifer_II">Novilha II</option><option value="heifer_III">Novilha III</option><option value="dry_cow">Vaca seca</option></select></div>
+              <div class="field" id="lactationPhaseField"><label for="lactationPhase">Subcategoria da lactação</label><select class="input" id="lactationPhase" name="lactation_subcategory" required><option value="" selected>Escolha uma fase</option><option value="fresh">Recém-parida</option><option value="early">Início da lactação</option><option value="mid">Meio da lactação</option><option value="late">Final da lactação</option></select></div>
               <div class="field"><label for="weight">Peso corporal (kg)</label><input class="input" id="weight" name="body_weight_kg" type="text" inputmode="decimal" min="1" step="any" required></div>
-              <div class="field"><label for="herdSize">Quantidade de animais</label><input class="input" id="herdSize" name="herd_size" type="text" inputmode="numeric" min="1" step="1" value="1" required aria-describedby="herdSizeHelp"><small class="micro-note" id="herdSizeHelp">Número de animais do rebanho para o cálculo dos totais.</small></div>
+              <div class="field"><label for="profile-mature_body_weight">Peso adulto (kg)</label><input class="input" id="profile-mature_body_weight" data-profile="mature_body_weight" name="mature_body_weight" type="text" inputmode="decimal" min="0" step="any" required></div>
+              <div class="field"><label for="profile-body_condition_score_5">Escore de condição corporal (1–5)</label><input class="input" id="profile-body_condition_score_5" data-profile="body_condition_score_5" name="body_condition_score_5" type="text" inputmode="decimal" min="1" max="5" step="any" required></div>
               <div class="field" id="daysInMilkField"><label for="profile-days_in_milk">Dias em lactação</label><input class="input" id="profile-days_in_milk" data-profile="days_in_milk" name="days_in_milk" type="text" inputmode="numeric" min="0" step="1" required></div>
               <div class="field hidden" id="adgField" hidden><label for="profile-average_daily_gain_heifer">Ganho diário <small>(kg/dia)</small></label><input class="input" id="profile-average_daily_gain_heifer" data-profile="average_daily_gain_heifer" name="average_daily_gain_heifer" type="text" inputmode="decimal" min="0" step="any"></div>
-              <div class="field full" id="pregnantField"><label class="check" for="pregnant"><input id="pregnant" type="checkbox" aria-controls="pregnancyDayField" aria-expanded="false"> Gestante</label></div>
+              <div class="field" id="calvingIntervalField"><label for="profile-calving_interval">Intervalo entre partos (dias)</label><input class="input" id="profile-calving_interval" data-profile="calving_interval" name="calving_interval" type="text" inputmode="numeric" min="0" step="1"></div>
+              <div class="field"><label for="profile-housing">Alojamento</label><select class="input" id="profile-housing" data-profile="housing" name="housing" required><option value="">Selecione</option><option value="Barn">Barn</option><option value="Grazing">Grazing</option></select></div>
+              <div class="field"><label for="profile-distance">Distância percorrida (m)</label><input class="input" id="profile-distance" data-profile="distance" name="distance" type="text" inputmode="decimal" min="0" step="any" required></div>
+              <div class="field"><label for="herdSize">Quantidade de animais</label><input class="input" id="herdSize" name="herd_size" type="text" inputmode="numeric" min="1" step="1" value="1" required></div>
               <div class="field hidden" id="pregnancyDayField" hidden><label for="profile-day_of_pregnancy">Dia de gestação</label><input class="input" id="profile-day_of_pregnancy" data-profile="day_of_pregnancy" name="day_of_pregnancy" type="text" inputmode="numeric" min="0" step="1"></div>
+              <div class="field full" id="pregnantField"><label class="check" for="pregnant"><input id="pregnant" type="checkbox" aria-controls="pregnancyDayField" aria-expanded="false"> Gestante</label></div>
             </div>
           </fieldset>
           <fieldset class="profile-group profile-group-goals" id="productionGoals">
             <legend class="profile-group-title"><span>Produção e composição</span><small>Referência de produção</small></legend>
-            <p class="profile-goals-note">A produção atual é a exigência e o piso da dieta. O sistema minimiza o custo sem permitir produção abaixo desse valor.</p>
             <div class="fields">
-              <div class="field"><label for="milkReference">Produção atual <small>(kg/dia)</small></label><input class="input" id="milkReference" name="milk_reference_kg_day" type="text" inputmode="decimal" min="0" step="any" required aria-describedby="milkReferenceHelp"><small class="micro-note" id="milkReferenceHelp">Piso de produção usado como exigência da dieta.</small></div>
+              <div class="field"><label for="milkReference">Produção atual <small>(kg/dia)</small></label><input class="input" id="milkReference" name="milk_reference_kg_day" type="text" inputmode="decimal" min="0" step="any" required></div>
               <div class="field"><label for="profile-milk_fat">Gordura do leite <small>(%)</small></label><input class="input" id="profile-milk_fat" data-profile="milk_fat" name="milk_fat" type="text" inputmode="decimal" min="0" max="100" step="any" required></div>
               <div class="field"><label for="profile-milk_true_protein">Proteína do leite <small>(%)</small></label><input class="input" id="profile-milk_true_protein" data-profile="milk_true_protein" name="milk_true_protein" type="text" inputmode="decimal" min="0" max="100" step="any" required></div>
-              <div class="field"><label for="profile-milk_lactose">Lactose do leite <small>(%)</small></label><input class="input" id="profile-milk_lactose" data-profile="milk_lactose" name="milk_lactose" type="text" inputmode="decimal" min="0" max="100" step="any" required><small class="micro-note" id="origin-milk_lactose"></small></div>
-              <div class="field"><label for="profile-process_based_phosphorus_requirement">Fósforo do módulo de processo <small>(g/dia)</small></label><input class="input" id="profile-process_based_phosphorus_requirement" aria-describedby="processPhosphorusHelp origin-process_based_phosphorus_requirement" data-profile="process_based_phosphorus_requirement" name="process_based_phosphorus_requirement" type="text" inputmode="decimal" min="0" step="any" required><small class="micro-note" id="processPhosphorusHelp">Informe o valor calculado pelo módulo de processo do RuFaS.</small><small class="micro-note" id="origin-process_based_phosphorus_requirement"></small></div>
+              <div class="field"><label for="profile-milk_lactose">Lactose do leite <small>(%)</small></label><input class="input" id="profile-milk_lactose" data-profile="milk_lactose" name="milk_lactose" type="text" inputmode="decimal" min="0" max="100" step="any" required></div>
+              <div class="field"><label for="profile-process_based_phosphorus_requirement">Fósforo do módulo de processo <small>(g/dia)</small></label><input class="input" id="profile-process_based_phosphorus_requirement" data-profile="process_based_phosphorus_requirement" name="process_based_phosphorus_requirement" type="text" inputmode="decimal" min="0" step="any" required></div>
             </div>
           </fieldset>
           <p id="profileSummary" class="profile-summary" aria-live="polite"></p><p class="micro-note">Use ponto ou vírgula decimal, sem separador de milhares.</p>
-          <section class="requirements-panel" aria-live="polite"><p id="requirementsStatus">Preencha os dados fisiológicos para calcular as exigências.</p><p id="parameterSummary" class="micro-note" role="status" aria-live="polite"></p><details id="advancedProfile"><summary>Parâmetros complementares</summary><div id="advancedFields" class="fields"></div></details></section>
+          <section class="requirements-panel" aria-live="polite"><p id="requirementsStatus">Preencha os dados fisiológicos para calcular as exigências.</p></section>
           
         </section>
       </div>
-      <details id="nativeInputs" class="advanced-options"><summary>Emissões — configuração opcional</summary><p>Os valores são estimados automaticamente durante a formulação. Preencha somente se desejar utilizar valores próprios.</p><div class="fields"><div class="field"><label for="nativeMethane">Metano entérico (g/dia)</label><input class="input" id="nativeMethane" type="text" inputmode="decimal" min="0" step="any"><small class="parameter-origin" id="origin-nativeMethane"></small></div><div class="field"><label for="nativeUrineNitrogen">Nitrogênio urinário (kg/dia)</label><input class="input" id="nativeUrineNitrogen" type="text" inputmode="decimal" min="0" step="any"><small class="parameter-origin" id="origin-nativeUrineNitrogen"></small></div></div></details>
+      <details id="nativeInputs" class="advanced-options"><summary>Emissões — configuração opcional</summary><p>Os valores são estimados automaticamente durante a formulação. Preencha somente se desejar utilizar valores próprios.</p><div class="fields"><div class="field"><label for="nativeMethane">Metano entérico (g/dia)</label><input class="input" id="nativeMethane" type="text" inputmode="decimal" min="0" step="any"></div><div class="field"><label for="nativeUrineNitrogen">Nitrogênio urinário (kg/dia)</label><input class="input" id="nativeUrineNitrogen" type="text" inputmode="decimal" min="0" step="any"></div></div></details>
       <section class="card ingredient-card" aria-labelledby="feedsTitle">
         <div class="ingredient-head"><div><p class="stage-heading">02 <span aria-hidden="true">/</span> DIETA FUTURA</p><h2 id="feedsTitle">Ingredientes disponíveis para a formulação <span class="count" id="selectedFeedCount">0 selecionados</span></h2></div></div>
         <div id="feedDiscovery" class="feed-discovery"><div class="feed-mode-switch" role="group" aria-label="Modo de seleção"><label class="feed-mode-option"><input type="radio" name="feedMode" id="feedModeGroups" value="groups" checked><span>Grupos recomendados</span></label><label class="feed-mode-option"><input type="radio" name="feedMode" id="feedModeCustom" value="custom"><span>Personalizado</span></label></div><div id="feedGroupTabs" class="feed-group-tabs" role="group" aria-label="Grupos de alimentos"></div><details class="advanced-options" id="feedFilters"><summary>Filtros de ingredientes</summary><div class="feed-picker-toolbar"><div class="field"><label for="feedSearch">Pesquisar ingrediente</label><input class="input" id="feedSearch" type="search" placeholder="Nome do ingrediente" autocomplete="off"></div><div class="feed-picker-controls"><label class="feed-check-filter" for="selectedFeedsOnly"><input id="selectedFeedsOnly" type="checkbox"><span>Somente selecionados</span></label><div class="field"><label for="feedCategory">Categoria RuFaS</label><select class="input" id="feedCategory"><option value="">Todas</option></select></div></div></div></details><div id="feedPicker" class="feed-picker" role="group" aria-label="Ingredientes disponíveis"></div><p id="feedMatches" class="visually-hidden" role="status" aria-live="polite"></p><div id="feedComposition" class="ingredient-note">Foque ou selecione um alimento para consultar sua composição.</div></div>
@@ -504,28 +508,18 @@ function translateFeedName(name) {
         <section id="resultsCostSection" class="results-section" aria-labelledby="resultsCostTitle">
           <div class="results-section-heading"><h2 id="resultsCostTitle" class="results-section-title">Custo e consumo</h2><span id="dietCostScopeLabel" class="scope-badge">Por animal</span></div>
           <div id="dietCostCards" class="result-metrics"></div>
-          <p id="dietCostNote" class="micro-note"></p>
         </section>
         <section id="resultsDietSection" class="results-section" aria-labelledby="resultsDietTitle">
           <h2 id="resultsDietTitle" class="results-section-title">Informações sobre a dieta</h2>
           <section id="resultRequirementsCard" class="card result-requirements hidden" aria-live="polite">
-            <h3>Exigências nutricionais · NASEM 2021</h3>
-            <p class="sub">Calculadas a partir dos dados do animal e da dieta formulada. Use o seletor para alternar entre animal e rebanho.</p>
-            <div id="resultRequirementsTable" class="tablewrap" role="region" aria-label="Exigências nutricionais calculadas" tabindex="0"></div>
+            <h3>Exigências e restrições</h3>
+            <div class="tablewrap" role="region" aria-label="Exigências e restrições da dieta" tabindex="0">
+              <table class="table"><thead><tr><th scope="col">Nutriente</th><th scope="col">Unidade</th><th scope="col">Limite inferior</th><th scope="col">Oferta</th><th scope="col">Limite superior</th><th scope="col">Folga</th></tr></thead><tbody id="resultConstraintRows"></tbody></table>
+            </div>
           </section>
           <details id="technicalDetails" class="card technical-details hidden">
-            <summary>Detalhes técnicos</summary>
-            <div class="technical-grid">
-              <section>
-                <h3>Restrições</h3>
-                <div class="tablewrap"><table class="table"><thead><tr><th scope="col">Nutriente (unidade)</th><th scope="col">Mínimo exigido</th><th scope="col" id="technicalSupplyHeading">Oferta</th><th scope="col">Máximo exigido</th></tr></thead><tbody id="technicalConstraintRows"></tbody></table></div>
-                <p id="technicalBasisNote" class="micro-note">Cálcio, fósforo, proteína metabolizável, FDN, gordura e energia usam a oferta das restrições NASEM; proteína bruta e amido usam a composição total.</p>
-              </section>
-              <section>
-                <h3>Emissões</h3>
-                <div class="tablewrap"><table class="table"><thead><tr><th scope="col">Indicador</th><th scope="col">Valor</th><th scope="col">Fonte</th></tr></thead><tbody id="technicalEmissionRows"></tbody></table></div>
-              </section>
-            </div>
+            <summary>Emissões</summary>
+            <div class="tablewrap"><table class="table"><thead><tr><th scope="col">Indicador</th><th scope="col">Valor</th><th scope="col">Fonte</th></tr></thead><tbody id="technicalEmissionRows"></tbody></table></div>
           </details>
           <section class="card result-composition">
             <h2 id="compositionTitle">Composição da dieta</h2>
@@ -568,14 +562,14 @@ function syncCategoryFields(){
  for(const id of ['lactationPhase','profile-days_in_milk','milkReference','profile-milk_fat','profile-milk_true_protein','profile-milk_lactose','profile-process_based_phosphorus_requirement']){
   const input=$(id); if(input)input.required=lactating;
  }
- const adg=$('profile-average_daily_gain_heifer');if(adg)adg.required=heifer;
- const calving=$('profile-calving_interval');if(calving){calving.required=lactating||category==='dry_cow';const field=calving.closest('.field');if(field)field.classList.toggle('hidden',heifer);}
- syncPregnancyField();
- renderProfileSummary();
+  const adg=$('profile-average_daily_gain_heifer');if(adg)adg.required=heifer;
+  const calving=$('profile-calving_interval');if(calving){calving.required=lactating||category==='dry_cow';const field=calving.closest('.field');if(field)field.classList.toggle('hidden',heifer);}
+  syncPregnancyField();
+  renderProfileSummary();
 }
 let analysisHasRun=false;
 let calculationState='idle', requestVersion=0, activeRequest=null;
-function invalidateResult(){requestVersion++;renderParameterOrigins();$('errorBox').classList.add('hidden');$('runStatus').textContent='';document.querySelectorAll('[aria-invalid="true"]').forEach(field=>field.removeAttribute('aria-invalid'));if(activeRequest){activeRequest.abort();activeRequest=null;const button=$('run');button.disabled=false;$('runLabel').textContent=translateSource('Calcular dieta otimizada');}lastResult=null;lastConfiguration=null;calculationState='idle';if(analysisHasRun)$('resultsStatus').textContent=translateSource('Dados alterados. Execute a análise novamente para obter resultados atuais.');$('results').classList.add('hidden');$('resultContent').classList.add('hidden');$('printResults').disabled=true;resetComparisonResults();renderComparison();}
+function invalidateResult(){requestVersion++;$('errorBox').classList.add('hidden');$('runStatus').textContent='';document.querySelectorAll('[aria-invalid="true"]').forEach(field=>field.removeAttribute('aria-invalid'));if(activeRequest){activeRequest.abort();activeRequest=null;const button=$('run');button.disabled=false;$('runLabel').textContent=translateSource('Calcular dieta otimizada');}lastResult=null;lastConfiguration=null;calculationState='idle';if(analysisHasRun)$('resultsStatus').textContent=translateSource('Dados alterados. Execute a análise novamente para obter resultados atuais.');$('results').classList.add('hidden');$('resultContent').classList.add('hidden');$('printResults').disabled=true;resetComparisonResults();renderComparison();}
 const publicMessages = {
   unknown_route:'Recurso indisponível.', invalid_request_size:'O tamanho dos dados excede o limite ou a requisição está vazia.',
   cost_mismatch:'O custo calculado diverge do valor do solver. Revise os preços.',
@@ -626,7 +620,7 @@ function showError(message,fieldId=null,tab=null){
 }
 const $=id=>document.getElementById(id);
 const i18nMessages = {
-'NutriPlan | Otimização de dietas':'NutriPlan | Diet Optimization','Ir para configuração':'Skip to setup','Menu do aplicativo':'Application menu','Idioma':'Language','Aparência':'Appearance','Claro':'Light','Escuro':'Dark','Automático':'System','FORMULAÇÃO ALIMENTAR':'FEED FORMULATION','Otimização de dietas':'Diet optimization','Configure a vaca em lactação, escolha os ingredientes e calcule a dieta pelas exigências NASEM 2021.':'Configure the lactating cow, choose ingredients, and calculate the ration using NASEM 2021 requirements.','Configuração da dieta':'Diet setup','PERFIL DO ANIMAL':'ANIMAL PROFILE','Categoria do animal':'Animal category','Informe a fase, a paridade e os dados fisiológicos desta vaca.':'Enter this cow’s lactation phase, parity, and physiological data.','Categoria animal':'Animal category','Vaca em lactação':'Lactating cow','Vaca de primeira lactação':'First-lactation cow','Parâmetros complementares':'Additional parameters','Dieta atual do lote (opcional)':'Current herd ration (optional)','Se você tiver uma dieta atual, informe os alimentos e as quantidades em kg MS/dia.':'If you have a current ration, enter its ingredients and amounts in kg DM/day.','Adicionar alimento':'Add feed','Metano entérico (g/dia)':'Enteric methane (g/day)','Nitrogênio urinário (kg/dia)':'Urinary nitrogen (kg/day)','Alimento':'Feed','Selecione um alimento':'Select a feed','Quantidade (kg MS/dia)':'Amount (kg DM/day)','Ajustar peso corporal':'Adjust body weight','Peso corporal (kg)':'Body weight (kg)','Exigências nutricionais · NASEM 2021':'Nutritional requirements · NASEM 2021','Carregando perfil nutricional…':'Loading nutritional profile…','Parâmetros adicionais do animal':'Additional animal parameters','Preencha também os campos exigidos pelo cálculo NASEM. Campos em branco não recebem valores presumidos.':'Also complete fields required by the NASEM calculation. Blank fields are not assigned assumed values.','Metano entérico (g/dia)':'Enteric methane (g/day)','Nitrogênio urinário (kg/dia)':'Urinary nitrogen (kg/day)','Produção de leite (kg/dia)':'Milk production (kg/day)','Ingestão de MS (kg/dia)':'Dry matter intake (kg/day)','Preço':'Price','Composição':'Composition','Restrições':'Constraints','CONTEXTO ALIMENTAR':'RATION CONTEXT','Dieta anterior':'Previous ration','Informe os alimentos e as quantidades realmente fornecidos.':'Enter the feeds and amounts actually provided.','Adicionar alimento à dieta anterior':'Add feed to previous ration','Ingrediente':'Ingredient','Novo mínimo (kg MS/dia)':'New minimum (kg DM/day)','Novo máximo (kg MS/dia)':'New maximum (kg DM/day)','FORMULAÇÃO':'FORMULATION','Ingredientes':'Ingredients','5 alimentos':'5 ingredients','Buscar alimento RuFaS':'Search RuFaS feeds','Pesquisar ingrediente':'Search ingredients','Nome do ingrediente':'Ingredient name','Somente selecionados':'Only selected','Foque ou selecione um alimento para consultar sua composição.':'Focus or select a feed to view its composition.','Na formulação':'In the ration','Categoria RuFaS':'RuFaS category','Todas':'All','Selecione um alimento para consultar sua composição.':'Select a feed to view its composition.','R$/kg natural':'Price/kg as-fed','MS (%)':'DM (%)','PB (%)':'CP (%)','FDN (%)':'NDF (%)','Energia':'Energy','Mcal/kg MS':'Mcal/kg DM','Volumoso':'Forage','Calcular dieta de menor custo':'Calculate lowest-cost ration','Informe preços por kg de matéria natural.':'Enter prices per kg as fed.','Motor de cálculo: RuFaS / SLSQP':'Formulation engine: RuFaS / SLSQP','Dieta de menor custo':'Lowest-cost ration','Imprimir':'Print','CUSTO ESTIMADO / ANIMAL / DIA':'ESTIMATED COST / ANIMAL / DAY','Custo em 30 dias':'Cost over 30 days','Por animal':'Per animal','Ingestão de MS':'Dry matter intake','kg/dia':'kg/day','Composição otimizada':'Optimized composition','Participação na matéria seca total':'Share of total dry matter','Quantidades e custos':'Amounts and costs','Ingrediente':'Ingredient / ID','kg MS/dia':'kg DM/day','kg natural/dia':'kg as-fed/day','% MS':'% DM','Preço/kg natural':'Price/kg as-fed','% custo':'% of cost','Margens da função nativa; tolerância numérica 0,0001':'Native function margins; numerical tolerance 0.0001','Fontes e método do cálculo':'Calculation sources and method','Identificação do cálculo.':'Calculation details.','Oferta calculada da composição RuFaS; energia e proteína metabolizável dependem de funções não lineares e aparecem sem oferta isolada.':'Supply is calculated from RuFaS composition. Energy and metabolizable protein use nonlinear functions and are shown without standalone supply values.','Nutriente':'Nutrient','Exigência':'Requirement','Unidade da exigência':'Requirement unit','Oferta':'Supply','Unidade da oferta':'Supply unit','Avaliação':'Assessment','FORMULAÇÃO':'FORMULATION','Peso adulto (kg)':'Mature body weight (kg)','Escore de condição corporal (1–5)':'Body condition score (1–5)','Dias em lactação':'Days in milk','Dia de gestação':'Day of pregnancy','Ganho diário (g)':'Daily gain (g)','Proteína verdadeira do leite (%)':'Milk true protein (%)','Produção de leite (kg/dia)':'Milk production (kg/day)','Distância percorrida (m)':'Distance traveled (m)','FDN da dieta anterior (%)':'Previous-ration NDF (%)','FDN da dieta (% MS)':'Diet NDF (% DM)','Quando vazia, a FDN é derivada da composição da dieta candidata.':'When blank, NDF is derived from candidate ration composition.','Sem dieta anterior, o RuFaS calcula metano e nitrogênio urinário a partir de cada dieta candidata; use os campos abaixo apenas para inserir valores documentados.':'Without a previous ration, RuFaS calculates methane and urinary nitrogen from each candidate ration; use the fields below only for documented values.','FDN da dieta otimizada será calculada durante a formulação.':'NDF for the optimized ration will be calculated during formulation.','Cálculo nativo RuFaS da dieta candidata':'RuFaS native candidate-feed calculation','Confinamento':'Barn','Pastejo':'Grazing','Fósforo do módulo de processo (g/dia)':'Process-module phosphorus (g/day)','Alimento RuFaS NASEM':'RuFaS NASEM feed','Selecione um alimento':'Select a feed','Disponível para a dieta':'Available for ration','Mín. kg MS':'Min. kg DM','Máx. kg MS':'Max. kg DM','Moeda (ISO 4217)':'Currency (ISO 4217)','Unidade do preço':'Price unit','kg natural':'kg as-fed','kg MS':'kg DM','tonelada natural':'metric ton as-fed','Tipo de fonte':'Source type','Informado manualmente':'Manually entered','Referência de mercado':'Market reference','Histórico':'Historical','Demonstração':'Demonstration','Custo real':'Actual cost','Fonte do preço':'Price source','Data da fonte':'Source date','Região (opcional)':'Region (optional)','Notas (opcional)':'Notes (optional)','Fonte da composição':'Composition source','Defina limites em kg de matéria seca por dia e registre a referência do preço.':'Set limits in kg dry matter per day and record the price reference.','Selecione um alimento':'Select a feed','Fonte da composição':'Composition source','Categoria':'Category','Fonte da composição:':'Composition source:','Fonte não informada':'Source not provided','Composição:':'Composition:','R$/kg natural':'Price/kg as-fed','Exigências nutricionais · NASEM 2021':'Nutritional requirements · NASEM 2021','Buscar alimento RuFaS':'Search RuFaS feeds','Remover':'Remove','Excluir':'Delete','Consultar fonte':'View source','Selecione pelo menos dois ingredientes.':'Select at least two ingredients.','Informe a fonte':'Enter the source','R$/kg matéria natural':'Price/kg as-fed','Selecione pelo menos dois alimentos RuFaS NASEM disponíveis.':'Select at least two available RuFaS NASEM feeds.','Selecione cada ingrediente apenas uma vez.':'Available feeds cannot use the same RuFaS ID more than once.','Análise rejeitada pelo servidor.':'Analysis rejected by the server.','Moeda dos preços simulados:':'Currency for simulated prices:','Custo/dia (u.m.)':'Cost/day (unspecified units)','preço':'price','viável':'feasible','falhou':'failed','Ingrediente':'Ingredient','Calculando…':'Calculating…','Não foi possível otimizar.':'Optimization failed.','O servidor retornou um resultado incompleto.':'The server returned an incomplete result.','Motor de cálculo: RuFaS — NASEM 2021':'Calculation engine: RuFaS — NASEM 2021','Cálculo RuFaS da dieta anterior':'RuFaS calculation from the previous ration','Fonte não informada':'Source not provided','Identificação do cálculo.':'Calculation details.','Otimização concluída':'Optimization completed','código':'status','Perfil:':'Profile:','fonte:':'source:','Emissões:':'Emissions:','Restrições avaliadas pelo RuFaS.':'Constraints evaluated by RuFaS.','Cálcio':'Calcium','Fósforo':'Phosphorus','Gordura':'Fat','Matéria seca':'Dry matter','Energia líquida':'Net energy','Proteína metabolizável':'Metabolizable protein','FDN':'NDF','Proteína bruta':'Crude protein','Amido':'Starch','Oferta calculada; ver restrições nativas':'Calculated supply; see native constraints','Oferta não avaliada isoladamente':'Supply not evaluated separately','Dieta anterior informada pelo usuário.':'Previous ration entered by the user.','Custo anterior:':'Previous cost:','/dia; otimizado:':'/day; optimized:','moedas ou origem monetária incompatíveis':'currencies or monetary sources are incompatible','datas de referência diferentes ou ausentes':'reference dates differ or are missing','Preços por kg natural; custos estimados por animal.':'Prices are per kg as-fed; costs are estimates per animal.','Dieta anterior':'Previous ration','Dieta otimizada':'Optimized ration','Diferença (anterior − otimizada)':'Difference (previous − optimized)','Por dia':'Per day','Em 30 dias':'Over 30 days','Diferença percentual:':'Percentage difference:','não calculável (custo anterior zero)':'not calculable (previous cost is zero)','Informe preços/kg natural dos alimentos RuFaS':'Enter prices/kg as-fed for RuFaS feeds','Não foi informada dieta anterior.':'No previous ration was provided.','A otimização nutricional continua válida.':'Nutritional optimization remains available.','Base:':'Baseline:','Dieta anterior informada pelo usuário.':'Previous ration entered by the user.','Custo estimado / animal / dia':'Estimated cost / animal / day','Energia líquida':'Net energy','Dados adicionais necessários:':'Additional data required:','Calculando exigências…':'Calculating requirements…','Falha ao carregar o perfil.':'Could not load the profile.','obrigatório':'required','valor documentado/editável':'documented/editable value','Cálculo indisponível.':'Calculation unavailable.','Requisitos calculados com RuFaS NASEM 2021 a partir dos dados informados. Limites de proteína e ingestão ainda dependem da configuração da dieta. Fonte do perfil:':'Requirements calculated with RuFaS NASEM 2021 from the entered data. Protein and intake limits still depend on ration configuration. Profile source:','; valores do cenário de referência sujeitos à revisão.':'; reference-scenario values are subject to review.','Requisito':'Requirement','Mínimo':'Minimum','Máximo':'Maximum','Unidade':'Unit','Situação do limite':'Limit status','Calculado pelo NASEM':'Calculated by NASEM','Depende da dieta':'Depends on the ration','Definido na formulação':'Defined during formulation','Parâmetros adicionais do animal':'Additional animal parameters','Requisitos calculados':'Requirements calculated','Importados':'Imported','Não há':'There are no','Nenhum alimento encontrado.':'No feeds found.','Nenhum ingrediente selecionado.':'No ingredients selected.','Selecione um alimento para consultar sua composição.':'Select a feed to view its composition.','Demonstração':'Demonstration','Referência de mercado':'Market reference','Histórico':'Historical','Manual':'Manual','u.m.':'unspecified units','sem classificação':'unclassified','fonte não documentada':'source not documented','sem data':'no date','A otimização nutricional continua válida.':'Nutritional optimization remains available.','Sem nome':'Unnamed','Informar':'Enter','Manter':'Keep','A dieta anterior contém alimentos repetidos.':'The previous ration contains duplicate feeds.','Informe pelo menos dois alimentos da dieta anterior.':'Enter at least two feeds in the previous ration.','Revise os alimentos e as quantidades da dieta anterior em kg de matéria seca por dia.':'Review the previous-ration feeds and amounts in kg dry matter per day.','Informe a fonte da dieta anterior.':'Enter the previous-ration source.','Máximo de 25 ingredientes.':'Maximum of 25 ingredients.','Subcategoria da lactação':'Lactation phase','Escolha uma fase':'Choose a phase','Recém-parida':'Fresh cow','Início da lactação':'Early lactation','Meio da lactação':'Mid lactation','Final da lactação':'Late lactation','Paridade / número de lactações':'Parity / number of lactations','Primeira lactação (1)':'First lactation (1)','Multípara (2+)':'Multiparous (2+)','Gestante':'Pregnant','Dia de gestação':'Day of pregnancy','Peso corporal (kg)':'Body weight (kg)','Dias em lactação':'Days in milk','Produção diária de leite (kg)':'Daily milk production (kg)','Gordura do leite (%)':'Milk fat (%)','Proteína verdadeira do leite (%)':'True milk protein (%)','Parâmetros individuais informados pelo usuário.':'Individual parameters entered by the user.','Selecione uma fase da lactação.':'Select a lactation phase.','Informe o dia de gestação ou desmarque Gestante.':'Enter the day of pregnancy or clear Pregnant.','Os campos em branco não recebem valores presumidos.':'Blank fields are not assigned assumed values.','A FDN informada deve corresponder à composição da dieta anterior RuFaS.':'Entered NDF must match the RuFaS composition of the previous ration.'
+'NutriPlan | Otimização de dietas':'NutriPlan | Diet Optimization','Ir para configuração':'Skip to setup','Menu do aplicativo':'Application menu','Idioma':'Language','Aparência':'Appearance','Claro':'Light','Escuro':'Dark','Automático':'System','FORMULAÇÃO ALIMENTAR':'FEED FORMULATION','Otimização de dietas':'Diet optimization','Configure a vaca em lactação, escolha os ingredientes e calcule a dieta pelas exigências NASEM 2021.':'Configure the lactating cow, choose ingredients, and calculate the ration using NASEM 2021 requirements.','Configuração da dieta':'Diet setup','PERFIL DO ANIMAL':'ANIMAL PROFILE','Categoria do animal':'Animal category','Informe a fase, a paridade e os dados fisiológicos desta vaca.':'Enter this cow’s lactation phase, parity, and physiological data.','Categoria animal':'Animal category','Vaca em lactação':'Lactating cow','Vaca de primeira lactação':'First-lactation cow','Dieta atual do lote (opcional)':'Current herd ration (optional)','Se você tiver uma dieta atual, informe os alimentos e as quantidades em kg MS/dia.':'If you have a current ration, enter its ingredients and amounts in kg DM/day.','Adicionar alimento':'Add feed','Metano entérico (g/dia)':'Enteric methane (g/day)','Nitrogênio urinário (kg/dia)':'Urinary nitrogen (kg/day)','Alimento':'Feed','Selecione um alimento':'Select a feed','Quantidade (kg MS/dia)':'Amount (kg DM/day)','Ajustar peso corporal':'Adjust body weight','Peso corporal (kg)':'Body weight (kg)','Exigências nutricionais · NASEM 2021':'Nutritional requirements · NASEM 2021','Carregando perfil nutricional…':'Loading nutritional profile…','Parâmetros adicionais do animal':'Additional animal parameters','Preencha também os campos exigidos pelo cálculo NASEM. Campos em branco não recebem valores presumidos.':'Also complete fields required by the NASEM calculation. Blank fields are not assigned assumed values.','Metano entérico (g/dia)':'Enteric methane (g/day)','Nitrogênio urinário (kg/dia)':'Urinary nitrogen (kg/day)','Produção de leite (kg/dia)':'Milk production (kg/day)','Ingestão de MS (kg/dia)':'Dry matter intake (kg/day)','Preço':'Price','Composição':'Composition','Restrições':'Constraints','CONTEXTO ALIMENTAR':'RATION CONTEXT','Dieta anterior':'Previous ration','Informe os alimentos e as quantidades realmente fornecidos.':'Enter the feeds and amounts actually provided.','Adicionar alimento à dieta anterior':'Add feed to previous ration','Ingrediente':'Ingredient','Novo mínimo (kg MS/dia)':'New minimum (kg DM/day)','Novo máximo (kg MS/dia)':'New maximum (kg DM/day)','FORMULAÇÃO':'FORMULATION','Ingredientes':'Ingredients','5 alimentos':'5 ingredients','Buscar alimento RuFaS':'Search RuFaS feeds','Pesquisar ingrediente':'Search ingredients','Nome do ingrediente':'Ingredient name','Somente selecionados':'Only selected','Foque ou selecione um alimento para consultar sua composição.':'Focus or select a feed to view its composition.','Na formulação':'In the ration','Categoria RuFaS':'RuFaS category','Todas':'All','Selecione um alimento para consultar sua composição.':'Select a feed to view its composition.','R$/kg natural':'Price/kg as-fed','MS (%)':'DM (%)','PB (%)':'CP (%)','FDN (%)':'NDF (%)','Energia':'Energy','Mcal/kg MS':'Mcal/kg DM','Volumoso':'Forage','Calcular dieta de menor custo':'Calculate lowest-cost ration','Informe preços por kg de matéria natural.':'Enter prices per kg as fed.','Motor de cálculo: RuFaS / SLSQP':'Formulation engine: RuFaS / SLSQP','Dieta de menor custo':'Lowest-cost ration','Imprimir':'Print','CUSTO ESTIMADO / ANIMAL / DIA':'ESTIMATED COST / ANIMAL / DAY','Custo em 30 dias':'Cost over 30 days','Por animal':'Per animal','Ingestão de MS':'Dry matter intake','kg/dia':'kg/day','Composição otimizada':'Optimized composition','Participação na matéria seca total':'Share of total dry matter','Quantidades e custos':'Amounts and costs','Ingrediente':'Ingredient / ID','kg MS/dia':'kg DM/day','kg natural/dia':'kg as-fed/day','% MS':'% DM','Preço/kg natural':'Price/kg as-fed','% custo':'% of cost','Margens da função nativa; tolerância numérica 0,0001':'Native function margins; numerical tolerance 0.0001','Fontes e método do cálculo':'Calculation sources and method','Identificação do cálculo.':'Calculation details.','Oferta calculada da composição RuFaS; energia e proteína metabolizável dependem de funções não lineares e aparecem sem oferta isolada.':'Supply is calculated from RuFaS composition. Energy and metabolizable protein use nonlinear functions and are shown without standalone supply values.','Nutriente':'Nutrient','Exigência':'Requirement','Unidade da exigência':'Requirement unit','Oferta':'Supply','Unidade da oferta':'Supply unit','Avaliação':'Assessment','FORMULAÇÃO':'FORMULATION','Peso adulto (kg)':'Mature body weight (kg)','Escore de condição corporal (1–5)':'Body condition score (1–5)','Dias em lactação':'Days in milk','Dia de gestação':'Day of pregnancy','Ganho diário (g)':'Daily gain (g)','Proteína verdadeira do leite (%)':'Milk true protein (%)','Produção de leite (kg/dia)':'Milk production (kg/day)','Distância percorrida (m)':'Distance traveled (m)','FDN da dieta anterior (%)':'Previous-ration NDF (%)','FDN da dieta (% MS)':'Diet NDF (% DM)','Quando vazia, a FDN é derivada da composição da dieta candidata.':'When blank, NDF is derived from candidate ration composition.','Sem dieta anterior, o RuFaS calcula metano e nitrogênio urinário a partir de cada dieta candidata; use os campos abaixo apenas para inserir valores documentados.':'Without a previous ration, RuFaS calculates methane and urinary nitrogen from each candidate ration; use the fields below only for documented values.','FDN da dieta otimizada será calculada durante a formulação.':'NDF for the optimized ration will be calculated during formulation.','Cálculo nativo RuFaS da dieta candidata':'RuFaS native candidate-feed calculation','Confinamento':'Barn','Pastejo':'Grazing','Fósforo do módulo de processo (g/dia)':'Process-module phosphorus (g/day)','Alimento RuFaS NASEM':'RuFaS NASEM feed','Selecione um alimento':'Select a feed','Disponível para a dieta':'Available for ration','Mín. kg MS':'Min. kg DM','Máx. kg MS':'Max. kg DM','Moeda (ISO 4217)':'Currency (ISO 4217)','Unidade do preço':'Price unit','kg natural':'kg as-fed','kg MS':'kg DM','tonelada natural':'metric ton as-fed','Tipo de fonte':'Source type','Informado manualmente':'Manually entered','Referência de mercado':'Market reference','Histórico':'Historical','Demonstração':'Demonstration','Custo real':'Actual cost','Fonte do preço':'Price source','Data da fonte':'Source date','Região (opcional)':'Region (optional)','Notas (opcional)':'Notes (optional)','Fonte da composição':'Composition source','Defina limites em kg de matéria seca por dia e registre a referência do preço.':'Set limits in kg dry matter per day and record the price reference.','Selecione um alimento':'Select a feed','Fonte da composição':'Composition source','Categoria':'Category','Fonte da composição:':'Composition source:','Fonte não informada':'Source not provided','Composição:':'Composition:','R$/kg natural':'Price/kg as-fed','Exigências nutricionais · NASEM 2021':'Nutritional requirements · NASEM 2021','Buscar alimento RuFaS':'Search RuFaS feeds','Remover':'Remove','Excluir':'Delete','Consultar fonte':'View source','Selecione pelo menos dois ingredientes.':'Select at least two ingredients.','Informe a fonte':'Enter the source','R$/kg matéria natural':'Price/kg as-fed','Selecione pelo menos dois alimentos RuFaS NASEM disponíveis.':'Select at least two available RuFaS NASEM feeds.','Selecione cada ingrediente apenas uma vez.':'Available feeds cannot use the same RuFaS ID more than once.','Análise rejeitada pelo servidor.':'Analysis rejected by the server.','Moeda dos preços simulados:':'Currency for simulated prices:','Custo/dia (u.m.)':'Cost/day (unspecified units)','preço':'price','viável':'feasible','falhou':'failed','Ingrediente':'Ingredient','Calculando…':'Calculating…','Não foi possível otimizar.':'Optimization failed.','O servidor retornou um resultado incompleto.':'The server returned an incomplete result.','Motor de cálculo: RuFaS — NASEM 2021':'Calculation engine: RuFaS — NASEM 2021','Cálculo RuFaS da dieta anterior':'RuFaS calculation from the previous ration','Fonte não informada':'Source not provided','Identificação do cálculo.':'Calculation details.','Otimização concluída':'Optimization completed','código':'status','Perfil:':'Profile:','fonte:':'source:','Emissões:':'Emissions:','Restrições avaliadas pelo RuFaS.':'Constraints evaluated by RuFaS.','Cálcio':'Calcium','Fósforo':'Phosphorus','Gordura':'Fat','Matéria seca':'Dry matter','Energia líquida':'Net energy','Proteína metabolizável':'Metabolizable protein','FDN':'NDF','Proteína bruta':'Crude protein','Amido':'Starch','Oferta calculada; ver restrições nativas':'Calculated supply; see native constraints','Oferta não avaliada isoladamente':'Supply not evaluated separately','Dieta anterior informada pelo usuário.':'Previous ration entered by the user.','Custo anterior:':'Previous cost:','/dia; otimizado:':'/day; optimized:','moedas ou origem monetária incompatíveis':'currencies or monetary sources are incompatible','datas de referência diferentes ou ausentes':'reference dates differ or are missing','Preços por kg natural; custos estimados por animal.':'Prices are per kg as-fed; costs are estimates per animal.','Dieta anterior':'Previous ration','Dieta otimizada':'Optimized ration','Diferença (anterior − otimizada)':'Difference (previous − optimized)','Por dia':'Per day','Em 30 dias':'Over 30 days','Diferença percentual:':'Percentage difference:','não calculável (custo anterior zero)':'not calculable (previous cost is zero)','Informe preços/kg natural dos alimentos RuFaS':'Enter prices/kg as-fed for RuFaS feeds','Não foi informada dieta anterior.':'No previous ration was provided.','A otimização nutricional continua válida.':'Nutritional optimization remains available.','Base:':'Baseline:','Dieta anterior informada pelo usuário.':'Previous ration entered by the user.','Custo estimado / animal / dia':'Estimated cost / animal / day','Energia líquida':'Net energy','Dados adicionais necessários:':'Additional data required:','Calculando exigências…':'Calculating requirements…','Falha ao carregar o perfil.':'Could not load the profile.','obrigatório':'required','valor documentado/editável':'documented/editable value','Cálculo indisponível.':'Calculation unavailable.','Requisitos calculados com RuFaS NASEM 2021 a partir dos dados informados. Limites de proteína e ingestão ainda dependem da configuração da dieta. Fonte do perfil:':'Requirements calculated with RuFaS NASEM 2021 from the entered data. Protein and intake limits still depend on ration configuration. Profile source:','; valores do cenário de referência sujeitos à revisão.':'; reference-scenario values are subject to review.','Requisito':'Requirement','Mínimo':'Minimum','Máximo':'Maximum','Unidade':'Unit','Situação do limite':'Limit status','Calculado pelo NASEM':'Calculated by NASEM','Depende da dieta':'Depends on the ration','Definido na formulação':'Defined during formulation','Parâmetros adicionais do animal':'Additional animal parameters','Requisitos calculados':'Requirements calculated','Importados':'Imported','Não há':'There are no','Nenhum alimento encontrado.':'No feeds found.','Nenhum ingrediente selecionado.':'No ingredients selected.','Selecione um alimento para consultar sua composição.':'Select a feed to view its composition.','Demonstração':'Demonstration','Referência de mercado':'Market reference','Histórico':'Historical','Manual':'Manual','u.m.':'unspecified units','sem classificação':'unclassified','fonte não documentada':'source not documented','sem data':'no date','A otimização nutricional continua válida.':'Nutritional optimization remains available.','Sem nome':'Unnamed','Informar':'Enter','Manter':'Keep','A dieta anterior contém alimentos repetidos.':'The previous ration contains duplicate feeds.','Informe pelo menos dois alimentos da dieta anterior.':'Enter at least two feeds in the previous ration.','Revise os alimentos e as quantidades da dieta anterior em kg de matéria seca por dia.':'Review the previous-ration feeds and amounts in kg dry matter per day.','Informe a fonte da dieta anterior.':'Enter the previous-ration source.','Máximo de 25 ingredientes.':'Maximum of 25 ingredients.','Subcategoria da lactação':'Lactation phase','Escolha uma fase':'Choose a phase','Recém-parida':'Fresh cow','Início da lactação':'Early lactation','Meio da lactação':'Mid lactation','Final da lactação':'Late lactation','Paridade / número de lactações':'Parity / number of lactations','Primeira lactação (1)':'First lactation (1)','Multípara (2+)':'Multiparous (2+)','Gestante':'Pregnant','Dia de gestação':'Day of pregnancy','Peso corporal (kg)':'Body weight (kg)','Dias em lactação':'Days in milk','Produção diária de leite (kg)':'Daily milk production (kg)','Gordura do leite (%)':'Milk fat (%)','Proteína verdadeira do leite (%)':'True milk protein (%)','Parâmetros individuais informados pelo usuário.':'Individual parameters entered by the user.','Selecione uma fase da lactação.':'Select a lactation phase.','Informe o dia de gestação ou desmarque Gestante.':'Enter the day of pregnancy or clear Pregnant.','Os campos em branco não recebem valores presumidos.':'Blank fields are not assigned assumed values.','A FDN informada deve corresponder à composição da dieta anterior RuFaS.':'Entered NDF must match the RuFaS composition of the previous ration.'
 };
 const i18nExtraMessages = {
   'Escopo dos resultados':'Results scope',
@@ -638,11 +632,8 @@ const i18nExtraMessages = {
   'Quantidades por animal.':'Amounts per animal.',
   'Requisito do rebanho':'Herd requirement',
   'Quantidade de animais':'Number of animals',
-  'Número de animais do rebanho para o cálculo dos totais.':'Number of animals in the herd used to calculate totals.',
   'Produção e composição':'Production and composition',
   'Referência de produção':'Production reference',
-  'A produção atual é a exigência e o piso da dieta. O sistema minimiza o custo sem permitir produção abaixo desse valor.':'Current production is the requirement and floor of the ration. The system minimizes cost without allowing production below that value.',
-  'Piso de produção usado como exigência da dieta.':'Production floor used as a ration requirement.',
   'Custo e consumo':'Cost and intake',
   'Custo e consumo por animal e do rebanho':'Cost and intake per animal and for the herd',
   'Oferta animal':'Animal supply',
@@ -681,7 +672,6 @@ const i18nExtraMessages = {
   'Gordura alvo do leite':'Target milk fat',
   'Lactose alvo do leite':'Target milk lactose',
   'Fósforo do módulo de processo':'Process-based phosphorus',
-  'Informe o valor calculado pelo módulo de processo do RuFaS.':'Enter the value calculated by the RuFaS process module.',
   'A soma de gordura, proteína verdadeira e lactose não pode passar de 100%.':'Milk fat, true protein and lactose cannot add up to more than 100%.',
   'A dieta atual contém alimentos repetidos.':'The current ration contains duplicate ingredients.',
   "Emissões — configuração opcional": "Emissions — optional settings",
@@ -867,6 +857,9 @@ Object.assign(i18nExtraMessages,{
  'Alimento':'Feed',
  'Custo reduzido':'Reduced cost',
  'Situação':'Status',
+ 'Exigências e restrições':'Requirements and constraints',
+ 'Limite inferior':'Lower limit',
+ 'Limite superior':'Upper limit',
  'Na dieta':'In the ration',
  'Fora da dieta':'Not in the ration',
  'Cenários':'Scenarios',
@@ -1215,7 +1208,6 @@ function setLocale(next, persist=true) {
   if (selector) selector.value = next;
   translateTree(document.body, false);
   renderProfileSummary();
-  if($('advancedFields').dataset.ready==='true')renderParameterOrigins();
   renderFeedCategories();
   renderFeedMatches();
   if (currentCompositionFeedId!==null) showFeedComposition(nativeFeeds.find(feed=>feed.id===currentCompositionFeedId));
@@ -1523,7 +1515,6 @@ async function runOptimization(){
   renderSensitivity();
   resetComparisonResults();
   renderComparison();
-  if(res.ok)displayCalculatedDietContext(res);
   $('results').classList.remove('hidden');
     $('printResults').disabled=false;
   calculationState=res.ok?'success':'error';
@@ -1553,36 +1544,21 @@ function dietCostRowData(result){
  const potential=result?.milk_potential||{};
  return {
   cost:result?.cost_day,kgFed:sumAsFed(result?.ingredients),dm:result?.dmi,
-  milkReference:Number(potential.reference_kg_day),milkAllowed:Number(potential.allowed_kg_day),
-  milkMargin:Number(potential.margin_kg_day),currency:result?.currency??null
+  milkReference:Number(potential.reference_kg_day),currency:result?.currency??null
  };
 }
 function renderDietCostCards(result){
- const container=$('dietCostCards'),note=$('dietCostNote'),badge=$('dietCostScopeLabel');
+ const container=$('dietCostCards'),badge=$('dietCostScopeLabel');
  if(!container)return;
- const lactating=result.lactating!==false,data=dietCostRowData(result),isHerd=herdScope(),scopeText=scopeLabel();
+ const lactating=result.lactating!==false,data=dietCostRowData(result),scopeText=scopeLabel();
  if(badge)badge.textContent=scopeText;
  const cards=[
   {key:'cost',label:'Custo',value:formatMoney(scopeValue(data.cost),data.currency),unit:'/dia'},
   {label:'Kg ingeridos',value:Number.isFinite(data.kgFed)?fmt(scopeValue(data.kgFed),1):'—',unit:'kg/dia'},
   {label:'Matéria seca',value:Number.isFinite(data.dm)?fmt(scopeValue(data.dm),1):'—',unit:'kg/dia'}
  ];
- if(lactating){
-  cards.push({label:'Produção atual',value:Number.isFinite(data.milkReference)?fmt(scopeValue(data.milkReference),2):'—',unit:'kg/dia'});
-  cards.push({label:'Leite permitido',value:Number.isFinite(data.milkAllowed)?fmt(scopeValue(data.milkAllowed),2):'—',unit:'kg/dia'});
- }
+ if(lactating)cards.push({label:'Produção atual',value:Number.isFinite(data.milkReference)?fmt(scopeValue(data.milkReference),2):'—',unit:'kg/dia'});
  container.innerHTML=cards.map(card=>`<article class="result-metric${card.key==='cost'?' is-cost':''}"><span class="k">${esc(translateSource(card.label))}</span><strong class="v">${card.value}</strong><span class="u">${esc(card.unit)}</span><span class="s">${esc(scopeText)}</span></article>`).join('');
- let text=isHerd?translateSource('Valores do rebanho = valores por animal × quantidade de animais.'):translateSource('Valores por animal.');
- if(lactating&&Number.isFinite(data.milkReference)&&Number.isFinite(data.milkAllowed)){
-  const margin=Number.isFinite(data.milkMargin)?data.milkMargin:null;
-  text+=' '+(activeLocale==='en-US'
-   ?`Current production: ${fmt(scopeValue(data.milkReference),2)} kg/day; milk allowed by the ration: ${fmt(scopeValue(data.milkAllowed),2)} kg/day.`
-   :`Produção atual: ${fmt(scopeValue(data.milkReference),2)} kg/dia; leite permitido pela dieta: ${fmt(scopeValue(data.milkAllowed),2)} kg/dia.`);
-  if(margin!==null)text+=' '+(margin>=-1e-4
-   ?translateSource('Produção atual mantida.')
-   :translateSource('Piso de produção não atendido.'));
- }
- note.textContent=text;
 }
 function renderCompositionTable(r){
  const body=$('compositionRows');
@@ -1867,81 +1843,6 @@ function technicalUnitLabel(unit){
 function renderTechnicalDetails(r){
  const details=$('technicalDetails');
  if(!details)return;
- const primaryRaw=Array.isArray(r.constraints)?r.constraints:[];
- const requirements=r.requirements||{};
- const processP=Number(lastConfiguration?.parameters?.process_based_phosphorus_requirement);
- const supplyHeading=$('technicalSupplyHeading');
- if(supplyHeading)supplyHeading.textContent=herdScope()?(activeLocale==='en-US'?`Herd supply (${currentHerdSize()})`:`Oferta rebanho (${currentHerdSize()})`):translateSource('Oferta animal');
- const unitForName={
-  calcium_constraint:'g/day',phosphorus_constraint:'g/day',
-  protein_constraint_lower:'g/day',protein_constraint_upper:'g/day',
-  NDF_constraint_lower:'% DM',NDF_constraint_upper:'% DM',forage_NDF_constraint:'% DM',
-  fat_constraint:'% DM',DMI_constraint_lower:'kg/day',DMI_constraint_upper:'kg/day',
-  NASEM_net_energy_constraint:'Mcal/day'
- };
- const boundsFor=(name,req)=>{
-  const protein=Number(req.metabolizable_protein)||0,dryMatter=Number(req.dry_matter)||0;
-  switch(name){
-   case 'calcium_constraint':return{minimum:Number(req.calcium)||0,maximum:null};
-   case 'phosphorus_constraint':return{minimum:Math.max(Number(req.phosphorus)||0,Number.isFinite(processP)?processP:0),maximum:null};
-   case 'protein_constraint_lower':return{minimum:protein,maximum:null};
-   case 'protein_constraint_upper':return{minimum:null,maximum:protein*1.5};
-   case 'NDF_constraint_lower':return{minimum:25,maximum:null};
-   case 'NDF_constraint_upper':return{minimum:null,maximum:45};
-   case 'forage_NDF_constraint':return{minimum:15,maximum:null};
-   case 'fat_constraint':return{minimum:null,maximum:7};
-   case 'DMI_constraint_lower':return{minimum:dryMatter*0.7,maximum:null};
-   case 'DMI_constraint_upper':return{minimum:null,maximum:dryMatter*1.3};
-   case 'NASEM_net_energy_constraint':return{minimum:Number(req.net_energy)||0,maximum:null};
-   default:return{minimum:null,maximum:null};
-  }
- };
- const enrich=(list,req)=>list.map(item=>{
-  const derived=boundsFor(item.name,req);
-  const minimum=item.minimum!==undefined?item.minimum:derived.minimum;
-  const maximum=item.maximum!==undefined?item.maximum:derived.maximum;
-  let supply=item.supply;
-  if(!Number.isFinite(supply)){
-   if(Number.isFinite(item.slack)&&minimum!=null)supply=minimum+item.slack;
-   else if(Number.isFinite(item.slack)&&maximum!=null)supply=maximum-item.slack;
-   else supply=null;
-  }
-  return {...item,minimum,maximum,supply,unit:item.unit||unitForName[item.name]||null};
- });
- const primary=enrich(primaryRaw,requirements);
- const find=(list,name)=>list.find(item=>item.name===name);
- const value=item=>Number.isFinite(item)?fmt(item,2):'—';
- const supplyFor=(list,lower,upper)=>{
-  const lowerItem=lower?find(list,lower):null;
-  const upperItem=upper?find(list,upper):null;
-  return lowerItem?.supply??upperItem?.supply??null;
- };
- const constraintRow=(label,unit,lower,upper)=>{
-  const lowerItem=lower?find(primary,lower):null;
-  const upperItem=upper?find(primary,upper):null;
-  const minimum=lowerItem?.minimum??upperItem?.minimum??null;
-  const maximumValue=upperItem?.maximum??lowerItem?.maximum??null;
-  const current=supplyFor(primary,lower,upper);
-  return `<tr><td>${esc(translateSource(label))} (${esc(technicalUnitLabel(unit))})</td><td>${value(scopedQuantity(minimum,unit))}</td><td>${value(scopedQuantity(current,unit))}</td><td>${value(scopedQuantity(maximumValue,unit))}</td></tr>`;
- };
- const supplyRow=(label,key)=>{
-  const current=(r.nutrient_supply||{})[key]||{};
-  const rawUnit=current.unit||'kg/day';
-  return `<tr><td>${esc(translateSource(label))} (${esc(technicalUnitLabel(rawUnit))})</td><td>—</td><td>${value(scopedQuantity(current.value,rawUnit))}</td><td>—</td></tr>`;
- };
- const rows=[
-  constraintRow('Matéria seca','kg/day','DMI_constraint_lower','DMI_constraint_upper'),
-  supplyRow('Proteína bruta','crude_protein'),
-  constraintRow('Proteína metabolizável','g/day','protein_constraint_lower','protein_constraint_upper'),
-  constraintRow('FDN','% DM','NDF_constraint_lower','NDF_constraint_upper'),
-  constraintRow('FDN de forragem','% DM','forage_NDF_constraint',null),
-  supplyRow('Amido','starch'),
-  constraintRow('Gordura','% DM',null,'fat_constraint'),
-  constraintRow('Cálcio','g/day','calcium_constraint',null),
-  constraintRow('Fósforo','g/day','phosphorus_constraint',null),
-  constraintRow('Energia líquida','Mcal/day','NASEM_net_energy_constraint',null)
- ];
- $('technicalConstraintRows').innerHTML=rows.join('')||'<tr><td colspan="4">—</td></tr>';
  const emissions=r.emissions||{},emissionRows=[];
  if(Number.isFinite(emissions.enteric_methane_g_day))emissionRows.push([translateSource('Metano entérico'),fmt(scopeValue(emissions.enteric_methane_g_day),1)+' g/dia',emissions.source_reference||emissions.methane_model||'—']);
  if(Number.isFinite(emissions.urine_nitrogen_kg_day))emissionRows.push([translateSource('Nitrogênio urinário'),fmt(scopeValue(emissions.urine_nitrogen_kg_day),3)+' kg/dia',emissions.source_reference||emissions.urinary_nitrogen_model||'—']);
@@ -1954,10 +1855,8 @@ window.addEventListener('beforeprint',()=>{const details=$('technicalDetails');i
 
 const profileLabels={mature_body_weight:'Peso adulto (kg)',body_condition_score_5:'Escore de condição corporal (1–5)',days_in_milk:'Dias em lactação',day_of_pregnancy:'Dia de gestação',average_daily_gain_heifer:'Ganho diário (kg/dia)',calving_interval:'Intervalo entre partos (dias)',milk_fat:'Gordura do leite (%)',milk_true_protein:'Proteína verdadeira do leite (%)',milk_lactose:'Lactose do leite (%)',milk_production:'Produção de leite (kg/dia)',housing:'Alojamento',distance:'Distância percorrida (m)',process_based_phosphorus_requirement:'Fósforo do módulo de processo (g/dia)'};
 const profileNumberRules={mature_body_weight:{positive:true},body_condition_score_5:{min:1,max:5},days_in_milk:{integer:true},day_of_pregnancy:{integer:true},average_daily_gain_heifer:{min:0},calving_interval:{integer:true,positive:true},milk_fat:{max:100},milk_true_protein:{max:100},milk_lactose:{max:100}};
-const primaryProfileKeys=new Set(['days_in_milk','day_of_pregnancy','average_daily_gain_heifer','milk_fat','milk_true_protein','milk_production']);
-const lactationPhases=['fresh','early','mid','late'];
 let profileRequestVersion=0;
-function profileInputs(){return [...document.querySelectorAll('#animalPrimaryFields [data-profile], #productionGoals [data-profile], #advancedFields [data-profile]')];}
+function profileInputs(){return [...document.querySelectorAll('#animalPrimaryFields [data-profile], #productionGoals [data-profile]')];}
 function collectProfileParameters(){
  const parameters=Object.fromEntries(profileInputs().map(input=>{
   const key=input.dataset.profile;
@@ -1972,80 +1871,36 @@ function collectProfileParameters(){
  return parameters;
 }
 function syncPregnancyField(){const checked=$('pregnant').checked,field=$('pregnancyDayField'),input=$('profile-day_of_pregnancy');field.hidden=!checked;field.classList.toggle('hidden',!checked);input.required=checked;$('pregnant').setAttribute('aria-expanded',String(checked));}
-function parameterOrigin(input){
- const key=input.dataset.profile;
- if(input.value.trim()==='')return translateSource('Pendente');
- try{
-  if(key==='housing'){if(!['Barn','Grazing'].includes(input.value))return translateSource('Pendente');}
-  else parseNumericInput(input.value,profileLabels[key],{min:0,...profileNumberRules[key]});
- }catch{return translateSource('Pendente');}
- if(input.dataset.calculatedSource)return translateSource('Calculado')+' · '+translateSource(input.dataset.calculatedSource==='previous'?'Dieta anterior':'Dieta candidata');
- return translateSource('Informado');
-}
-function renderParameterOrigins(){
- let resolved=0,automatic=0,pending=0,deferred=0;
- for(const input of profileInputs()){
-  const key=input.dataset.profile,origin=$('origin-'+key);
-  const source=parameterOrigin(input);
-  if(origin)origin.textContent=source;
-  if(!primaryProfileKeys.has(key)){
-   if(source===translateSource('Pendente'))pending++;
-   else if(input.value.trim()==='')deferred++;
-   else{resolved++;if(input.dataset.calculatedSource)automatic++;}
-  }
- }
- const summary=$('parameterSummary');
- if(summary)summary.textContent=activeLocale==='en-US'?`${resolved} filled (${automatic} automatic) · ${pending} pending${deferred?' · '+deferred+' calculated during formulation':''}`:`${resolved} preenchido${resolved===1?'':'s'} (${automatic} automático${automatic===1?'':'s'}) · ${pending} pendente${pending===1?'':'s'}${deferred?' · '+deferred+' calculado na formulação':''}`;
- for(const id of ['nativeMethane','nativeUrineNitrogen']){
-  const input=$(id),origin=$('origin-'+id);
-  if(origin)origin.textContent=translateSource(input.value.trim()?'Informado':$('nativeMethane').value.trim()||$('nativeUrineNitrogen').value.trim()?'Pendente':'Calculado na formulação');
- }
-}
-function setCalculatedValue(id,value,source){
- const input=$(id);
- if(!input||!Number.isFinite(value)||value<0||input.value.trim()&&!input.dataset.calculatedSource)return;
- input.value=String(value);input.dataset.calculatedSource=source;
-}
-function displayCalculatedDietContext(result){
- renderParameterOrigins();
-}
-function renderAdvancedProfileFields(){if($('advancedFields').dataset.ready==='true')return;const entries=Object.entries(profileLabels).filter(([key])=>!primaryProfileKeys.has(key)&&!['milk_lactose','process_based_phosphorus_requirement'].includes(key));$('advancedFields').innerHTML=entries.map(([key,label])=>{const optional=key==='ndf_percentage',control=key==='housing'?`<select class="input" id="profile-${key}" name="${key}" data-profile="${key}" aria-describedby="origin-${key}" required><option value="">${translateSource('Selecione')}</option><option value="Barn">Barn</option><option value="Grazing">Grazing</option></select>`:`<input class="input" id="profile-${key}" name="${key}" data-profile="${key}" aria-describedby="origin-${key}" type="text" inputmode="decimal" min="0" step="any" ${optional?'':'required'}>`;const hint=optional?`<small class="micro-note">${translateSource('Quando vazia, a FDN é derivada da composição da dieta candidata.')}</small>`:'';return `<div class="field"><label id="label-${key}" for="profile-${key}">${translateSource(label)}</label>${control}<div class="parameter-tools"><small id="origin-${key}" class="parameter-origin"></small></div>${hint}</div>`;}).join('');$('advancedFields').dataset.ready='true';$('advancedFields').dataset.category='lactating_cow';renderParameterOrigins();}
 function renderProfileSummary(){let weight=null,herdSize=null;try{weight=parseNumericInput($('weight').value,'Peso corporal (kg)',{optional:true,min:0,positive:true});}catch{}try{herdSize=parseNumericInput($('herdSize').value,'Quantidade de animais',{optional:true,min:1,integer:true});}catch{}const category=$('category').value,lactating=LACTATING_CATEGORIES.includes(category),label=categoryLabel(category),phase=lactating?($('lactationPhase').selectedOptions[0]?.textContent||''):'',weightText=Number.isFinite(weight)&&weight>0?fmt(weight,1)+' kg':(activeLocale==='en-US'?'not provided':'não informado'),herdText=Number.isFinite(herdSize)&&herdSize>=1?(activeLocale==='en-US'?herdSize+(herdSize===1?' animal':' animals'):herdSize+(herdSize===1?' animal':' animais')):(activeLocale==='en-US'?'herd not provided':'rebanho não informado');$('animalTitle').textContent=label;$('profileSummary').textContent=[label,phase|| (lactating?(activeLocale==='en-US'?'phase not selected':'fase não selecionada'):''),weightText,herdText].filter(Boolean).join(' · ');}
 function renderResultRequirements(r){
- const card=$('resultRequirementsCard'),container=$('resultRequirementsTable');
+ const card=$('resultRequirementsCard'),container=$('resultConstraintRows');
  if(!card||!container)return;
- const req=r.requirements||{};
  const constraints=Array.isArray(r.constraints)?r.constraints:[];
- const requirementHeading=herdScope()?(activeLocale==='en-US'?'Herd requirement':'Requisito do rebanho'):translateSource('Requisito animal');
- const find=name=>constraints.find(item=>item.name===name);
- const minimumFor=(name,fallback)=>{
-  const item=find(name);
-  return item&&Number.isFinite(item.minimum)?item.minimum:fallback;
- };
- const maximumFor=(name,fallback)=>{
-  const item=find(name);
-  return item&&Number.isFinite(item.maximum)?item.maximum:fallback;
- };
- const ndfKg=r.nutrient_supply?.ndf?.value;
- const ndf=Number.isFinite(r.ration_context?.ndf_percentage)?r.ration_context.ndf_percentage:
-  (Number.isFinite(ndfKg)&&Number.isFinite(r.dmi)&&r.dmi>0?100*ndfKg/r.dmi:null);
- const rows=[
-  {label:'Energia líquida',requirement:req.net_energy,minimum:minimumFor('NASEM_net_energy_constraint',req.net_energy),maximum:null,unit:'Mcal/day',status:'Calculado pelo NASEM'},
-  {label:'Proteína metabolizável',requirement:req.metabolizable_protein,minimum:minimumFor('protein_constraint_lower',req.metabolizable_protein),
-   maximum:maximumFor('protein_constraint_upper',Number.isFinite(req.metabolizable_protein)?req.metabolizable_protein*1.5:null),
-   unit:'g/day',status:'Depende da dieta'},
-  {label:'Cálcio',requirement:req.calcium,minimum:minimumFor('calcium_constraint',req.calcium),maximum:null,unit:'g/day',status:'Calculado pelo NASEM'},
-  {label:'Fósforo',requirement:req.phosphorus,minimum:minimumFor('phosphorus_constraint',req.phosphorus),maximum:null,unit:'g/day',status:'Calculado pelo NASEM'},
-  {label:'Matéria seca',requirement:req.dry_matter,
-   minimum:minimumFor('DMI_constraint_lower',Number.isFinite(req.dry_matter)?req.dry_matter*0.7:null),
-   maximum:maximumFor('DMI_constraint_upper',Number.isFinite(req.dry_matter)?req.dry_matter*1.3:null),
-   unit:'kg/day',status:'Definido na formulação'},
-  {label:'FDN da dieta',requirement:ndf,minimum:null,maximum:null,unit:'% DM',status:'Calculado pela dieta'}
+ const byName=Object.fromEntries(constraints.map(item=>[item.name,item]));
+ const groups=[
+  {label:'Matéria seca',unit:'kg/day',lower:'DMI_constraint_lower',upper:'DMI_constraint_upper'},
+  {label:'Energia líquida',unit:'Mcal/day',lower:'NASEM_net_energy_constraint'},
+  {label:'Proteína metabolizável',unit:'g/day',lower:'protein_constraint_lower',upper:'protein_constraint_upper'},
+  {label:'Cálcio',unit:'g/day',lower:'calcium_constraint'},
+  {label:'Fósforo',unit:'g/day',lower:'phosphorus_constraint'},
+  {label:'FDN',unit:'% DM',lower:'NDF_constraint_lower',upper:'NDF_constraint_upper'},
+  {label:'FDN de forragem',unit:'% DM',lower:'forage_NDF_constraint'},
+  {label:'Gordura',unit:'% DM',upper:'fat_constraint'}
  ];
- const value=item=>Number.isFinite(item)?fmt(item,2):'—';
- container.innerHTML=`<table class="table"><thead><tr><th>Nutriente</th><th>${esc(requirementHeading)}</th><th>Mínimo</th><th>Máximo</th><th>Unidade</th><th>Situação do limite</th></tr></thead><tbody>`+
-  rows.map(row=>`<tr><td>${esc(translateSource(row.label))}</td><td>${value(scopedQuantity(row.requirement,row.unit))}</td><td>${value(scopedQuantity(row.minimum,row.unit))}</td><td>${value(scopedQuantity(row.maximum,row.unit))}</td><td>${esc(technicalUnitLabel(row.unit))}</td><td>${esc(translateSource(row.status))}</td></tr>`).join('')+
-  '</tbody></table>';
+ const finite=value=>value===null||value===undefined||value===''?null:(Number.isFinite(Number(value))?Number(value):null);
+ const display=(value,unit)=>value===null?'—':fmt(scopedQuantity(value,unit),2);
+ const rows=groups.map(group=>{
+  const lower=byName[group.lower],upper=byName[group.upper];
+  const unit=lower?.unit||upper?.unit||group.unit;
+  const supply=finite(lower?.supply)??finite(upper?.supply);
+  const minimum=finite(lower?.minimum);
+  const maximum=finite(upper?.maximum);
+  const slacks=[finite(lower?.slack),finite(upper?.slack)].filter(value=>value!==null);
+  const rawSlack=slacks.length?Math.min(...slacks):null;
+  const slack=rawSlack!==null&&Math.abs(rawSlack)<=1e-3?0:rawSlack;
+  return {label:group.label,unit,supply,minimum,maximum,slack};
+ });
+ container.innerHTML=rows.map(row=>`<tr><td>${esc(translateSource(row.label))}</td><td>${esc(technicalUnitLabel(row.unit))}</td><td>${display(row.minimum,row.unit)}</td><td>${display(row.supply,row.unit)}</td><td>${display(row.maximum,row.unit)}</td><td>${display(row.slack,row.unit)}</td></tr>`).join('');
  card.classList.remove('hidden');
 }
 async function updateRequirements(){
@@ -2079,21 +1934,18 @@ $('pregnant').addEventListener('change',onPregnancyChange);
 for(const id of ['animalPrimaryFields','productionGoals']){
  $(id).addEventListener('change',event=>{if(event.target.matches('[data-profile]'))updateRequirements();});
 }
-$('weight').addEventListener('input',()=>updateRequirements());
-$('herdSize').addEventListener('input',()=>{
- renderProfileSummary();
- if(!lastResult||!lastConfiguration)return;
- try{
-  const size=parseNumericInput($('herdSize').value,'Quantidade de animais',{min:1,integer:true});
-  lastConfiguration.herd_size=size;
-  showResults(lastResult);
- }catch{}
-});
-$('advancedFields').addEventListener('input',event=>{if(event.target.matches('[data-profile]')){delete event.target.dataset.calculatedSource;invalidateResult();}});
-$('advancedFields').addEventListener('change',()=>{renderParameterOrigins();updateRequirements();});
-initializeAppTabs();
-renderAdvancedProfileFields();
-syncCategoryFields();
+ $('weight').addEventListener('input',()=>updateRequirements());
+ $('herdSize').addEventListener('input',()=>{
+  renderProfileSummary();
+  if(!lastResult||!lastConfiguration)return;
+  try{
+   const size=parseNumericInput($('herdSize').value,'Quantidade de animais',{min:1,integer:true});
+   lastConfiguration.herd_size=size;
+   showResults(lastResult);
+  }catch{}
+ });
+ initializeAppTabs();
+ syncCategoryFields();
 updateRequirements();
 
 renderTable();
