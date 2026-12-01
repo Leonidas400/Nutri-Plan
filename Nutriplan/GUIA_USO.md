@@ -78,7 +78,7 @@ O app tem seis abas:
 1. **Animal** — dados fisiológicos e produção atual.
 2. **Dieta otimizada** — alimentos, preços, limites e cálculo.
 3. **Resultados** — custo, consumo, exigências, restrições e composição.
-4. **Sensibilidade** — duals, custos reduzidos e cenários.
+4. **Sensibilidade** — Preço, Disponibilidade, Restrições e Alimentos.
 5. **Comparação** — LP × RuFaS no mesmo cenário.
 6. **Metodologia** — documentação resumida.
 
@@ -195,32 +195,15 @@ atual, ela é rejeitada.
 
 ## 9. Aba Sensibilidade
 
-A sensibilidade **não muda o objetivo**. Ela mostra como o custo mínimo reage a
-mudanças nos dados.
+A sensibilidade **não muda o objetivo**. Ela tem quatro sub-abas:
 
-### 9.1 Duals e custos reduzidos
+- **Preço:** variações de preço de um alimento;
+- **Disponibilidade:** base, excluir ou alterar mínimo/máximo;
+- **Restrições:** impacto dos duals do último LP;
+- **Alimentos:** custo reduzido dos alimentos.
 
-- **Preço-sombra:** quanto o custo mínimo muda por unidade adicional de uma
-  restrição.
-- **Custo reduzido:** efeito de forçar um alimento na dieta.
-- **Restrições ativas:** folga próxima de zero.
-
-Unidades:
-
-- energia: moeda/Mcal;
-- proteína, Ca e P: moeda/g;
-- consumo: moeda/kg MS;
-- piso de leite: moeda/kg de leite;
-- FDN/gordura: valor normalizado por 1%.
-
-Os duals são locais à última linearização do LP.
-
-### 9.2 Cenários
-
-- Precisa de **seleção manual de alimentos**.
-- **Preço:** informe variações como `-20,-10,0,10,20`.
-- **Disponibilidade:** base, excluir ou alterar mínimo/máximo.
-- **Solver:** linear (padrão) ou RuFaS (SLSQP).
+As sub-abas de cenário exigem **seleção manual de alimentos**. O solver padrão é
+o linear; RuFaS é opcional.
 
 Exemplo com o alimento 52 (silagem de milho):
 
@@ -259,9 +242,9 @@ A comparação é diagnóstica; nenhum dos solvers prova ótimo global do NASEM.
 
 ## 11. Aba Metodologia
 
-Resume a fundamentação NASEM/RuFaS, o modelo de otimização, as restrições, o
-solver linear, a sensibilidade e a comparação. Para detalhes matemáticos,
-consulte o [README técnico](README.md).
+Resume a fundamentação NASEM/RuFaS, a formulação do LP, o SLP, onde o RuFaS
+entra e onde não entra, as restrições, a sensibilidade e a comparação. Para
+detalhes matemáticos, consulte o [README técnico](README.md).
 
 ## 12. API rápida
 

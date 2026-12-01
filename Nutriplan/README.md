@@ -155,7 +155,7 @@ O seletor altera apenas a apresentação, não o modelo de otimização.
 
 ### 4.4 Sensibilidade
 
-A aba **Sensibilidade** mostra os duals e custos reduzidos do último LP, além de cenários de preço e disponibilidade. O solver padrão é o linear PuLP/CBC; a opção RuFaS usa o SLSQP.
+A aba **Sensibilidade** tem quatro sub-abas: **Preço**, **Disponibilidade**, **Restrições** e **Alimentos**. O solver padrão é o linear PuLP/CBC; a opção RuFaS usa o SLSQP.
 
 ### 4.5 Comparação
 
@@ -299,26 +299,28 @@ O objetivo é linear. As não linearidades estão nas restrições nutricionais 
 
 ### 8.3 Restrições
 
-O solver usa o padrão NASEM do RuFaS com 11 restrições:
+O LP usa as 11 restrições NASEM do RuFaS:
 
-| Restrição | Forma geral |
+| Restrição | Forma no LP |
 | --- | --- |
-| Energia líquida | oferta NEL ≥ exigência NEL |
-| Proteína metabolizável mínima | oferta MP ≥ exigência MP |
-| Proteína metabolizável máxima | oferta MP ≤ 1,5 × exigência de referência |
-| Cálcio | oferta Ca ≥ exigência Ca |
-| Fósforo | oferta P ≥ exigência P |
-| FDN mínimo | FDN da dieta ≥ 25% MS |
-| FDN máximo | FDN da dieta ≤ 45% MS |
-| FDN de forragem | FDN de forragem ≥ 15% MS |
-| Gordura | gordura da dieta ≤ 7% MS |
-| Ingestão mínima | MS ingerida ≥ 70% da exigência de MS |
-| Ingestão máxima | MS ingerida ≤ 130% da exigência de MS |
+| Energia líquida | `Σ a_NEL,i x_i + b_NEL ≥ NEL_req` |
+| Proteína metabolizável mínima | `Σ a_MP,i x_i + b_MP ≥ MP_req` |
+| Proteína metabolizável máxima | `Σ a_MP,i x_i + b_MP ≤ 1,5 MP_req` |
+| Cálcio | `Σ a_Ca,i x_i + b_Ca ≥ Ca_req` |
+| Fósforo | `Σ a_P,i x_i + b_P ≥ P_req` |
+| FDN mínimo | `Σ (NDF_i − 0,25) x_i ≥ 0` |
+| FDN máximo | `Σ (NDF_i − 0,45) x_i ≤ 0` |
+| FDN de forragem | `Σ (ForNDF_i − 0,15) x_i ≥ 0` |
+| Gordura | `Σ (Fat_i − 0,07) x_i ≤ 0` |
+| Ingestão mínima | `Σ x_i ≥ 0,70 DMI_req` |
+| Ingestão máxima | `Σ x_i ≤ 1,30 DMI_req` |
+
+Energia e proteína usam coeficientes linearizados; Ca, P, FDN, FDN de forragem, gordura e consumo usam coeficientes exatos.
 
 Além dessas:
 
 - `l_i ≤ x_i ≤ u_i` para cada alimento;
-- pelo menos dois alimentos distintos;
+- a seleção manual exige pelo menos dois alimentos candidatos, mas a solução do LP pode usar apenas um;
 - preço obrigatório;
 - piso de produção atual no potencial de leite.
 
@@ -326,9 +328,44 @@ Os limites de ingestão usam uma margem de 30%. As constantes de FDN, FDN de for
 
 As restrições efetivas estão em `../Rufas/RUFAS/biophysical/animal/ration/ration_optimizer.py`. O arquivo `data/nutritional_constraint_rules.csv` serve à prévia e à visualização, não substitui o solver.
 
-### 8.4 Solver linear principal
+### 8.4 Formulação do LP
 
-O solver principal é o **LP com PuLP/CBC**. A cada iteração, as funções não lineares de energia e proteína do RuFaS são linearizadas em torno da dieta corrente; o LP minimiza o custo e a solução é reavaliada com as funções exatas do RuFaS.
+Para cada alimento `i`:
+
+```text
+x_i = kg MS/animal/dia
+p_i = preço/kg natural
+d_i = DM_i / 100
+c_i = p_i / d_i = preço/kg MS
+q_i = x_i / d_i = kg natural/dia
+```
+
+Objetivo único:
+
+```text
+min C(x) = Σ c_i x_i
+```
+
+Restrições:
+
+```text
+Σ x_i ≥ 0,70 DMI_req
+Σ x_i ≤ 1,30 DMI_req
+Σ a_NEL,i x_i + b_NEL ≥ NEL_req
+Σ a_MP,i x_i + b_MP ≥ MP_req
+Σ a_MP,i x_i + b_MP ≤ 1,5 MP_req
+Σ a_Ca,i x_i + b_Ca ≥ Ca_req
+Σ a_P,i x_i + b_P ≥ P_req
+Σ (NDF_i − 0,25) x_i ≥ 0
+Σ (NDF_i − 0,45) x_i ≤ 0
+Σ (ForNDF_i − 0,15) x_i ≥ 0
+Σ (Fat_i − 0,07) x_i ≤ 0
+Σ a_ME,i x_i + b_ME ≥ milk_ref
+Σ a_MPleite,i x_i + b_MPleite ≥ milk_ref
+l_i ≤ x_i ≤ u_i
+```
+
+O LP é escrito com PuLP e resolvido pelo CBC:
 
 ```python
 problem = pulp.LpProblem("nutriplan_lp", pulp.LpMinimize)
@@ -336,9 +373,42 @@ problem += pulp.lpSum(c[i] * x[i] for i in feeds)
 problem.solve(pulp.PULP_CBC_CMD(msg=False))
 ```
 
+### 8.5 Linearização e SLP
+
+Energia e proteína dependem da dieta de forma não linear. O NutriPlan usa SLP:
+
+```text
+f(x) ≈ f(x0) + ∇f(x0)·(x − x0) = Σ a_i x_i + b
+a_i = [f(x0 + h e_i) − f(x0 − h e_i)] / (2h)
+b = f(x0) − Σ a_i x0_i
+```
+
+Algoritmo:
+
+1. partir da dieta anterior ou de uma alocação inicial dentro dos limites;
+2. calcular a FDN da dieta e as exigências NASEM;
+3. linearizar NEL, MP e os dois tetos de leite;
+4. resolver o LP com PuLP/CBC;
+5. avaliar a solução com as restrições exatas, emissões e potencial de leite do RuFaS;
+6. se o piso ou alguma restrição exata falhar, aplicar margem de segurança e resolver novamente;
+7. atualizar a dieta de referência e repetir até convergir.
+
+Critérios: no máximo 10 iterações; convergência quando a maior variação em `x_i` for ≤ 10⁻³ kg MS ou a variação de custo for ≤ 10⁻⁴. A margem é de 0,5% por tentativa, com até três novas tentativas.
+
+### 8.6 Pós-checagem exata
+
+Depois do LP, o NutriPlan reavalia a dieta com as funções exatas do RuFaS:
+
+- 11 restrições nutricionais;
+- limites mínimo e máximo de cada alimento;
+- reconciliação entre custo e quantidades;
+- leite permitido ≥ produção atual.
+
+Se qualquer verificação falhar, a solução é rejeitada ou uma nova tentativa com margem é feita.
+
 O solver nativo do RuFaS (**SLSQP**) permanece disponível apenas como referência, também com produção fixa e a custo mínimo.
 
-### 8.5 Potencial de leite e piso
+### 8.7 Potencial de leite e piso
 
 O sistema calcula o leite permitido pela própria dieta em duas rotas:
 
@@ -349,7 +419,7 @@ leite_MP  = (PM_oferta − PM não lactante) × 0,69 ÷ (proteína verdadeira/10
 
 O leite permitido é o menor valor entre as duas rotas. Ele é uma **restrição**: se ficar abaixo da produção atual, a solução é rejeitada. Essa métrica é um teto do modelo NASEM 2021, não uma previsão biológica.
 
-### 8.6 Objetivo único
+### 8.8 Objetivo único
 
 Existe apenas uma função objetivo:
 
@@ -359,18 +429,20 @@ minimizar  C(x) = Σ c_i x_i
 
 A produção atual e o potencial de leite entram como restrições. Não há varredura de metas, fronteira custo × leite, alternativas ou tentativa de maximizar a produção. Se não houver dieta viável que mantenha o piso, o resultado é inviável.
 
-### 8.7 Estágios não lactantes
+### 8.9 Estágios não lactantes
 
 Novilhas e vaca seca não têm leite nem piso de leite. A FDN da dieta é derivada da ração otimizada por iteração até convergir. O objetivo continua sendo o menor custo.
 
-### 8.8 Análise de sensibilidade
+### 8.10 Análise de sensibilidade
 
-A aba **Sensibilidade** e a rota `POST /api/sensitivity-analysis` oferecem:
+A aba **Sensibilidade** tem quatro sub-abas:
 
-- **Preços-sombra (duals)** e **custos reduzidos** do último LP;
-- **restrições ativas** (folga próxima de zero);
-- cenários de **preço** de um alimento;
-- cenários de **disponibilidade** (excluir ou alterar mínimo/máximo).
+- **Preço** — varia o preço de um alimento e re-solve o LP;
+- **Disponibilidade** — exclui o alimento ou altera mínimo/máximo;
+- **Restrições** — impacto dos duals do último LP;
+- **Alimentos** — custo reduzido dos alimentos.
+
+A rota correspondente é `POST /api/sensitivity-analysis`.
 
 O solver padrão é o **linear (PuLP/CBC)**; `solver: "rufas_native"` usa o SLSQP para comparação.
 
@@ -384,7 +456,7 @@ Unidades dos duals:
 
 Os duals valem para a **última linearização** do SLP. Para mudanças grandes, o cenário re-resolvido é mais confiável. A sensibilidade não altera o objetivo único nem relaxa o piso de leite; cenário inviável é reportado como inviável.
 
-### 8.9 Comparação LP × RuFaS
+### 8.11 Comparação LP × RuFaS
 
 A aba **Comparação** e a rota `POST /api/solver-comparison` executam os dois solvers no mesmo cenário:
 
@@ -403,6 +475,35 @@ A resposta compara:
 - tempo de execução e status de cada solver.
 
 A comparação é diagnóstica: mostra diferenças entre o LP aproximado e o SLSQP nativo. Nenhum dos dois prova ótimo global do NASEM. Quando a FDN das dietas difere, a base de exigências de MP também difere; isso é reportado como aviso. A avaliação em um contexto comum de FDN fica como extensão futura.
+
+### 8.12 Onde o RuFaS entra e onde não entra
+
+| Entra no RuFaS | Não entra no RuFaS |
+| --- | --- |
+| Catálogo de composição dos alimentos | Otimização principal (LP/PuLP-CBC) |
+| Exigências NASEM 2021 | Preços dos alimentos |
+| Oferta de NEL, MP, cálcio, fósforo, FDN e gordura | Perfis animais e dados do NutriPlan |
+| Emissões de metano e nitrogênio urinário | Montagem do LP e algoritmo SLP |
+| Potencial de leite | Sensibilidade, comparação e interface |
+| Validação exata das restrições | Simulação completa da fazenda |
+| Solver nativo SLSQP de referência | — |
+
+O NutriPlan não executa a simulação completa da fazenda. Ele importa do RuFaS apenas as funções de nutrição animal, exigências, emissões e otimização de ração.
+
+### 8.13 Fluxo de cálculo
+
+```text
+UI
+→ servidor
+→ montagem do contexto (alimentos, preços, exigências, emissões)
+→ linearização das funções do RuFaS
+→ LP resolvido com PuLP/CBC
+→ reavaliação exata com o RuFaS
+→ conferência das 11 restrições e do piso de leite
+→ resultado para a interface
+```
+
+A sensibilidade re-solve cenários com o mesmo contexto. A comparação executa o LP e o SLSQP nativo no mesmo cenário e reavalia as duas dietas com as funções exatas do RuFaS.
 
 ## 9. Resultados e interpretação
 

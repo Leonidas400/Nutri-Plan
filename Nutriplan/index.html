@@ -234,39 +234,59 @@ function translateFeedName(name) {
     <section id="panel-results" role="tabpanel" aria-labelledby="tab-results" tabindex="0" class="tab-panel hidden"><p id="resultsStatus" role="status" aria-live="polite">Nenhuma análise realizada. Configure o animal e os ingredientes para calcular a dieta.</p></section>
     <section id="panel-sensitivity" role="tabpanel" aria-labelledby="tab-sensitivity" tabindex="0" class="tab-panel hidden">
       <div class="results-wrap native-result">
-        <div class="result-title">
-          <div><h2 id="sensitivityHeading">Sensibilidade</h2><p id="sensitivitySubtitle">Duals locais do LP e cenários de preço ou disponibilidade.</p></div>
-        </div>
-        <p id="sensitivityEmpty" class="card">Calcule uma dieta para ver os duals e executar cenários.</p>
+        <div class="result-title"><div><h2 id="sensitivityHeading">Sensibilidade</h2></div></div>
+        <p id="sensitivityEmpty" class="card">Calcule uma dieta.</p>
         <div id="sensitivityContent" class="hidden">
-          <section class="card sensitivity-card" aria-labelledby="sensitivityDualsTitle">
-            <h2 id="sensitivityDualsTitle">Duals e custos reduzidos</h2>
-            <p class="micro-note" id="sensitivityNote"></p>
-            <h3>Preços-sombra</h3>
-            <div class="tablewrap" role="region" aria-label="Preços-sombra do LP" tabindex="0">
-              <table class="table"><thead><tr><th scope="col">Restrição</th><th scope="col">Dual</th><th scope="col">Unidade</th><th scope="col">Custo marginal de apertar</th><th scope="col">Folga</th><th scope="col">Ativa</th></tr></thead><tbody id="shadowPriceRows"></tbody></table>
-            </div>
-            <h3>Custos reduzidos</h3>
-            <div class="tablewrap" role="region" aria-label="Custos reduzidos dos alimentos" tabindex="0">
-              <table class="table"><thead><tr><th scope="col">Alimento</th><th scope="col">Custo reduzido</th><th scope="col">kg MS/dia</th><th scope="col">Situação</th></tr></thead><tbody id="reducedCostRows"></tbody></table>
+          <nav class="sub-tabs" id="sensitivityTabs" role="tablist" aria-label="Análises de sensibilidade">
+            <button type="button" role="tab" id="sensitivityTabPrice" data-sensitivity-tab="price" aria-controls="sensitivityPanelPrice" aria-selected="true">Preço</button>
+            <button type="button" role="tab" id="sensitivityTabAvailability" data-sensitivity-tab="availability" aria-controls="sensitivityPanelAvailability" aria-selected="false" tabindex="-1">Disponibilidade</button>
+            <button type="button" role="tab" id="sensitivityTabConstraints" data-sensitivity-tab="constraints" aria-controls="sensitivityPanelConstraints" aria-selected="false" tabindex="-1">Restrições</button>
+            <button type="button" role="tab" id="sensitivityTabFeeds" data-sensitivity-tab="feeds" aria-controls="sensitivityPanelFeeds" aria-selected="false" tabindex="-1">Alimentos</button>
+          </nav>
+          <section id="sensitivityPanelPrice" class="sensitivity-panel" role="tabpanel" aria-labelledby="sensitivityTabPrice">
+            <div class="card sensitivity-card">
+              <div class="fields">
+                <div class="field"><label for="sensitivityPriceSolver">Solver</label><select id="sensitivityPriceSolver" class="input"><option value="linear">Linear (PuLP/CBC)</option><option value="rufas_native">RuFaS (SLSQP)</option></select></div>
+                <div class="field"><label for="sensitivityPriceFeed">Alimento</label><select id="sensitivityPriceFeed" class="input"></select></div>
+                <div class="field"><label for="sensitivityPriceVariations">Variações de preço (%)</label><input id="sensitivityPriceVariations" class="input" type="text" value="-20,-10,0,10,20"></div>
+              </div>
+              <button class="btn primary" id="sensitivityPriceRun" type="button">Executar</button>
+              <p id="sensitivityPriceStatus" class="micro-note" role="status" aria-live="polite"></p>
+              <div class="tablewrap" role="region" aria-label="Cenários de preço" tabindex="0">
+                <table class="table"><thead><tr><th scope="col">Cenário</th><th scope="col">Status</th><th class="num" scope="col">Custo/dia</th><th class="num" scope="col">Δ custo</th><th class="num" scope="col">Δ %</th><th class="num" scope="col">MS ingerida</th><th class="num" scope="col">Leite permitido</th><th class="num" scope="col">Margem</th></tr></thead><tbody id="sensitivityPriceRows"></tbody></table>
+              </div>
             </div>
           </section>
-          <section class="card sensitivity-card" aria-labelledby="sensitivityScenariosTitle">
-            <h2 id="sensitivityScenariosTitle">Cenários</h2>
-            <div class="fields">
-              <div class="field"><label for="sensitivitySolver">Solver</label><select id="sensitivitySolver" class="input"><option value="linear">Linear (PuLP/CBC)</option><option value="rufas_native">RuFaS (SLSQP)</option></select></div>
-              <div class="field"><label for="sensitivityMode">Modo</label><select id="sensitivityMode" class="input"><option value="price">Preço</option><option value="availability">Disponibilidade</option></select></div>
-              <div class="field"><label for="sensitivityFeed">Alimento</label><select id="sensitivityFeed" class="input"></select></div>
-              <div class="field" id="sensitivityPriceField"><label for="sensitivityVariations">Variações de preço (%)</label><input id="sensitivityVariations" class="input" type="text" value="-20,-10,0,10,20"></div>
-              <div class="field hidden" id="sensitivityAvailabilityField"><label for="sensitivityAvailability">Experimento</label><select id="sensitivityAvailability" class="input"><option value="baseline">Base</option><option value="exclude">Excluir</option><option value="bound">Alterar limites</option></select></div>
-              <div class="field hidden" id="sensitivityBoundMinField"><label for="sensitivityMin">Mín. kg MS/dia</label><input id="sensitivityMin" class="input" type="text"></div>
-              <div class="field hidden" id="sensitivityBoundMaxField"><label for="sensitivityMax">Máx. kg MS/dia</label><input id="sensitivityMax" class="input" type="text"></div>
+          <section id="sensitivityPanelAvailability" class="sensitivity-panel hidden" role="tabpanel" aria-labelledby="sensitivityTabAvailability">
+            <div class="card sensitivity-card">
+              <div class="fields">
+                <div class="field"><label for="sensitivityAvailabilitySolver">Solver</label><select id="sensitivityAvailabilitySolver" class="input"><option value="linear">Linear (PuLP/CBC)</option><option value="rufas_native">RuFaS (SLSQP)</option></select></div>
+                <div class="field"><label for="sensitivityAvailabilityFeed">Alimento</label><select id="sensitivityAvailabilityFeed" class="input"></select></div>
+                <div class="field"><label for="sensitivityAvailabilityKind">Experimento</label><select id="sensitivityAvailabilityKind" class="input"><option value="baseline">Base</option><option value="exclude">Excluir</option><option value="bound">Alterar limites</option></select></div>
+                <div class="field hidden" id="sensitivityAvailabilityMinField"><label for="sensitivityAvailabilityMin">Mín. kg MS/dia</label><input id="sensitivityAvailabilityMin" class="input" type="text"></div>
+                <div class="field hidden" id="sensitivityAvailabilityMaxField"><label for="sensitivityAvailabilityMax">Máx. kg MS/dia</label><input id="sensitivityAvailabilityMax" class="input" type="text"></div>
+              </div>
+              <button class="btn primary" id="sensitivityAvailabilityRun" type="button">Executar</button>
+              <p id="sensitivityAvailabilityStatus" class="micro-note" role="status" aria-live="polite"></p>
+              <div class="tablewrap" role="region" aria-label="Cenários de disponibilidade" tabindex="0">
+                <table class="table"><thead><tr><th scope="col">Cenário</th><th scope="col">Status</th><th class="num" scope="col">Custo/dia</th><th class="num" scope="col">Δ custo</th><th class="num" scope="col">Δ %</th><th class="num" scope="col">MS ingerida</th><th class="num" scope="col">Leite permitido</th><th class="num" scope="col">Margem</th></tr></thead><tbody id="sensitivityAvailabilityRows"></tbody></table>
+              </div>
             </div>
-            <button class="btn primary" id="sensitivityRun" type="button">Executar análise</button>
-            <p id="sensitivityStatus" class="micro-note" role="status" aria-live="polite"></p>
-            <div id="sensitivitySummary" class="result-metrics"></div>
-            <div class="tablewrap" role="region" aria-label="Resultados dos cenários" tabindex="0">
-              <table class="table"><thead><tr><th scope="col">Cenário</th><th scope="col">Status</th><th scope="col">Custo/dia</th><th scope="col">Δ custo</th><th scope="col">Δ %</th><th scope="col">MS ingerida</th><th scope="col">Leite permitido</th><th scope="col">Margem</th></tr></thead><tbody id="sensitivityScenarioRows"></tbody></table>
+          </section>
+          <section id="sensitivityPanelConstraints" class="sensitivity-panel hidden" role="tabpanel" aria-labelledby="sensitivityTabConstraints">
+            <div class="card sensitivity-card">
+              <label class="sensitivity-show-all"><input id="sensitivityShadowShowAll" type="checkbox"> Mostrar todas</label>
+              <div class="tablewrap" role="region" aria-label="Impacto das restrições" tabindex="0">
+                <table class="table"><thead><tr><th scope="col">Restrição</th><th class="num" scope="col">Folga</th><th class="num" scope="col">Impacto</th></tr></thead><tbody id="sensitivityShadowRows"></tbody></table>
+              </div>
+            </div>
+          </section>
+          <section id="sensitivityPanelFeeds" class="sensitivity-panel hidden" role="tabpanel" aria-labelledby="sensitivityTabFeeds">
+            <div class="card sensitivity-card">
+              <label class="sensitivity-show-all"><input id="sensitivityReducedShowAll" type="checkbox"> Mostrar todos</label>
+              <div class="tablewrap" role="region" aria-label="Custo reduzido dos alimentos" tabindex="0">
+                <table class="table"><thead><tr><th scope="col">Alimento</th><th class="num" scope="col">kg MS/dia</th><th class="num" scope="col">Custo (R$/kg MS)</th></tr></thead><tbody id="sensitivityReducedRows"></tbody></table>
+              </div>
             </div>
           </section>
         </div>
@@ -298,7 +318,7 @@ function translateFeedName(name) {
           <section class="card comparison-card" aria-labelledby="comparisonConstraintsTitle">
             <h3 id="comparisonConstraintsTitle">Restrições</h3>
             <div class="tablewrap" role="region" aria-label="Restrições comparadas" tabindex="0">
-              <table class="table"><thead><tr><th scope="col">Restrição</th><th scope="col">Folga LP</th><th scope="col">Folga RuFaS</th><th scope="col">Δ</th><th scope="col">Ativa LP</th><th scope="col">Ativa RuFaS</th></tr></thead><tbody id="comparisonConstraintRows"></tbody></table>
+              <table class="table"><thead><tr><th scope="col">Restrição</th><th scope="col">Folga LP</th><th scope="col">Folga RuFaS</th><th scope="col">Δ</th></tr></thead><tbody id="comparisonConstraintRows"></tbody></table>
             </div>
           </section>
         </div>
@@ -310,11 +330,12 @@ function translateFeedName(name) {
 <nav class="methodology-index" aria-label="Seções da metodologia">
   <a href="#methodology-overview">Visão geral do NutriPlan</a>
   <a href="#methodology-science">Fundamentação NASEM 2021 e RuFaS</a>
+  <a href="#methodology-rufas-boundary">Onde o RuFaS entra e onde não entra</a>
   <a href="#methodology-animal">Dados do animal</a>
   <a href="#methodology-requirements">Exigências nutricionais</a>
   <a href="#methodology-feeds">Ingredientes e composição</a>
-  <a href="#methodology-optimization">Modelo matemático</a>
-  <a href="#methodology-solver">Solver SLSQP</a>
+  <a href="#methodology-optimization">Formulação do LP</a>
+  <a href="#methodology-solver">Solver linear: PuLP/CBC e SLP</a>
   <a href="#methodology-constraints">Restrições nutricionais</a>
   <a href="#methodology-targets">Produção fixa e piso de leite</a>
   <a href="#methodology-stages">Etapas de vida</a>
@@ -326,18 +347,34 @@ function translateFeedName(name) {
 </nav>
 <section id="methodology-overview" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-overview">
   <h2 id="methodology-title-overview">Visão geral do NutriPlan</h2>
-  <p>O NutriPlan formula dietas para vacas em lactação a partir dos dados do animal, da composição dos ingredientes e dos preços. A dieta atual é opcional e pode ser usada na comparação disponível pela API.</p>
+  <p>O NutriPlan formula dietas de mínimo custo para bovinos leiteiros. O solver principal é um programa linear resolvido com PuLP/CBC. O RuFaS fornece a composição dos alimentos, as exigências NASEM 2021, as emissões, o potencial de leite e a validação exata da dieta.</p>
+  <p>O problema tem um único objetivo: minimizar o custo. A produção atual é uma restrição rígida, não uma meta a maximizar. O solver nativo do RuFaS (SLSQP) permanece apenas como referência.</p>
   <ol class="methodology-flow" role="list" aria-label="Etapas da formulação">
     <li>Informar os dados do animal</li>
-    <li>Calcular as exigências</li>
-    <li>Formular e conferir as restrições</li>
-    <li>Comparar os resultados</li>
+    <li>Calcular as exigências NASEM</li>
+    <li>Montar e resolver o LP</li>
+    <li>Validar a dieta com o RuFaS</li>
   </ol>
 </section>
 <section id="methodology-science" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-science">
   <h2 id="methodology-title-science">Fundamentação NASEM 2021 e RuFaS</h2>
-  <p>O NASEM 2021 é a oitava edição de Nutrient Requirements of Dairy Cattle. O NutriPlan usa a implementação instalada do RuFaS (Ruminant Farm Systems) para calcular as exigências, avaliar a oferta da dieta e formular a ração.</p>
-  <p>O cálculo nutricional estima o que o animal requer e o que a dieta fornece. A otimização, uma aplicação de Pesquisa Operacional, busca combinações de ingredientes de menor custo que satisfaçam as restrições do modelo.</p>
+  <p>O NASEM 2021 é a oitava edição de Nutrient Requirements of Dairy Cattle. O RuFaS implementa essas equações e é usado pelo NutriPlan como biblioteca de nutrição animal. Ele não é executado como simulador completo da fazenda.</p>
+  <p>O cálculo nutricional estima o que o animal requer e o que a dieta fornece. A otimização é feita separadamente pelo LP, que busca a combinação de ingredientes de menor custo que satisfaça as restrições.</p>
+</section>
+<section id="methodology-rufas-boundary" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-rufas-boundary">
+  <h2 id="methodology-title-rufas-boundary">Onde o RuFaS entra e onde não entra</h2>
+  <div class="tablewrap"><table class="table">
+    <thead><tr><th scope="col">Entra no RuFaS</th><th scope="col">Não entra no RuFaS</th></tr></thead>
+    <tbody>
+      <tr><td>Catálogo de composição dos alimentos</td><td>Otimização principal (LP/PuLP-CBC)</td></tr>
+      <tr><td>Exigências NASEM 2021</td><td>Preços dos alimentos</td></tr>
+      <tr><td>Oferta de NEL, MP, cálcio, fósforo, FDN e gordura</td><td>Perfis animais e dados do NutriPlan</td></tr>
+      <tr><td>Emissões de metano e nitrogênio urinário</td><td>Montagem do LP e algoritmo SLP</td></tr>
+      <tr><td>Potencial de leite</td><td>Sensibilidade, comparação e interface</td></tr>
+      <tr><td>Validação exata das restrições</td><td>Simulação completa da fazenda</td></tr>
+      <tr><td>Solver nativo SLSQP de referência</td><td>—</td></tr>
+    </tbody>
+  </table></div>
 </section>
 <section id="methodology-animal" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-animal">
   <h2 id="methodology-title-animal">Dados do animal</h2>
@@ -363,23 +400,50 @@ function translateFeedName(name) {
   <p>Os limites mínimo e máximo de inclusão são em kg MS por animal/dia. O padrão vem do catálogo NASEM e pode ser ajustado. O botão <strong>Fixar</strong> copia o mínimo para o máximo, mantendo o alimento em quantidade fixa na dieta.</p>
 </section>
 <section id="methodology-optimization" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-optimization">
-  <h2 id="methodology-title-optimization">Modelo matemático</h2>
-  <p class="method-equation">dᵢ = MSᵢ (%) / 100     qᵢ = xᵢ / dᵢ</p>
-  <p>Para cada alimento i, xᵢ é a quantidade em kg de matéria seca por animal/dia e dᵢ é sua fração de matéria seca. A divisão por dᵢ dá qᵢ em kg de matéria natural por animal/dia. A participação na dieta é 100 × xᵢ ÷ soma das quantidades de matéria seca.</p>
-  <p class="method-equation" translate="no">min C(x) = Σᵢ (pᵢ / dᵢ) xᵢ</p>
-  <p class="method-equation" translate="no">lᵢ ≤ xᵢ ≤ uᵢ     gⱼ(x) ≥ 0</p>
-  <p>pᵢ é o preço por kg natural. pᵢ/dᵢ é o preço por kg de matéria seca. C é o custo por animal/dia na moeda dos preços. lᵢ e uᵢ são os limites de inclusão do ingrediente. Cada gⱼ é a folga de uma restrição. O custo é linear nas quantidades, e restrições como energia e proteína dependem da composição e do consumo de forma não linear.</p>
+  <h2 id="methodology-title-optimization">Formulação do LP</h2>
+  <p>Para cada alimento i, xᵢ é a quantidade em kg de matéria seca por animal/dia, pᵢ é o preço por kg de matéria natural, dᵢ = MSᵢ(%)/100 é a fração de matéria seca e qᵢ = xᵢ/dᵢ é a quantidade em kg de matéria natural por animal/dia. A participação na dieta é 100 × xᵢ ÷ Σxᵢ.</p>
+  <p class="method-equation" translate="no">dᵢ = MSᵢ / 100     cᵢ = pᵢ / dᵢ     qᵢ = xᵢ / dᵢ</p>
+  <p class="method-equation" translate="no">min C(x) = Σᵢ cᵢ xᵢ</p>
+  <p>Restrições lineares do LP:</p>
+  <ul>
+    <li class="method-equation" translate="no">Σᵢ xᵢ ≥ 0,70 DMI_req</li>
+    <li class="method-equation" translate="no">Σᵢ xᵢ ≤ 1,30 DMI_req</li>
+    <li class="method-equation" translate="no">Σᵢ a_NEL,i xᵢ + b_NEL ≥ NEL_req</li>
+    <li class="method-equation" translate="no">Σᵢ a_MP,i xᵢ + b_MP ≥ MP_req</li>
+    <li class="method-equation" translate="no">Σᵢ a_MP,i xᵢ + b_MP ≤ 1,5 MP_req</li>
+    <li class="method-equation" translate="no">Σᵢ a_Ca,i xᵢ + b_Ca ≥ Ca_req</li>
+    <li class="method-equation" translate="no">Σᵢ a_P,i xᵢ + b_P ≥ P_req</li>
+    <li class="method-equation" translate="no">Σᵢ (NDFᵢ − 0,25) xᵢ ≥ 0</li>
+    <li class="method-equation" translate="no">Σᵢ (NDFᵢ − 0,45) xᵢ ≤ 0</li>
+    <li class="method-equation" translate="no">Σᵢ (ForNDFᵢ − 0,15) xᵢ ≥ 0</li>
+    <li class="method-equation" translate="no">Σᵢ (Fatᵢ − 0,07) xᵢ ≤ 0</li>
+    <li class="method-equation" translate="no">Σᵢ a_ME,i xᵢ + b_ME ≥ milk_ref</li>
+    <li class="method-equation" translate="no">Σᵢ a_MPleite,i xᵢ + b_MPleite ≥ milk_ref</li>
+    <li class="method-equation" translate="no">lᵢ ≤ xᵢ ≤ uᵢ</li>
+  </ul>
+  <p>Cálcio, fósforo, FDN, FDN de forragem, gordura e consumo de MS usam coeficientes exatos da composição. Energia líquida, proteína metabolizável e tetos de leite usam coeficientes linearizados, como descrito na seção do solver.</p>
 </section>
 <section id="methodology-solver" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-solver">
-  <h2 id="methodology-title-solver">Solver SLSQP</h2>
-  <p>O motor RuFaS usa a biblioteca numérica SciPy. Seu RationOptimizer chama scipy.optimize.minimize com o método SLSQP (Sequential Least Squares Programming), o vetor inicial, os limites dos ingredientes e as restrições. A dieta inicial é determinada pelos limites e pelo consumo estimado.</p>
-  <p>O SLSQP ajusta as quantidades por aproximações quadráticas sucessivas e permite impor restrições não lineares. A chamada usa os padrões do SciPy para maxiter (100) e ftol (10⁻⁶). A precisão de parada considera o gradiente da Lagrangiana, a soma das violações, o tamanho do passo e a variação do custo.</p>
-  <p>Após retorno bem-sucedido do solver, o NutriPlan recalcula cada folga e aceita valores finitos de pelo menos −0,0001 na unidade da restrição. Também confere os limites de inclusão com 0,0001 kg MS/dia de tolerância e reconcilia o custo com tolerâncias absoluta de 0,0001 e relativa de 0,00001.</p>
-  <p>Dados incompletos, limites incompatíveis, oferta insuficiente ou dificuldade numérica podem impedir a aceitação de uma dieta. A convergência não garante ótimo global em um problema não convexo.</p>
+  <h2 id="methodology-title-solver">Solver linear: PuLP/CBC e SLP</h2>
+  <p>O modelo é escrito com PuLP e resolvido pelo CBC. Como energia e proteína dependem da dieta de forma não linear, o NutriPlan usa SLP (programação linear sucessiva): lineariza as funções em torno da dieta de referência, resolve o LP e reavalia a solução com as funções exatas do RuFaS.</p>
+  <p class="method-equation" translate="no">f(x) ≈ f(x₀) + ∇f(x₀)·(x − x₀) = Σᵢ aᵢ xᵢ + b</p>
+  <p class="method-equation" translate="no">aᵢ = [f(x₀ + h eᵢ) − f(x₀ − h eᵢ)] / (2h)     b = f(x₀) − Σᵢ aᵢ x₀ᵢ</p>
+  <p>Algoritmo:</p>
+  <ol>
+    <li>partir da dieta anterior ou de uma alocação inicial dentro dos limites;</li>
+    <li>calcular a FDN da dieta e as exigências NASEM;</li>
+    <li>linearizar NEL, MP e os dois tetos de leite;</li>
+    <li>resolver o LP com PuLP/CBC;</li>
+    <li>avaliar a solução com as restrições exatas, emissões e potencial de leite do RuFaS;</li>
+    <li>se o piso ou alguma restrição exata falhar, aplicar margem de segurança e resolver novamente;</li>
+    <li>atualizar a dieta de referência e repetir até convergir.</li>
+  </ol>
+  <p>Critérios: no máximo 10 iterações; convergência quando a maior variação em xᵢ for ≤ 10⁻³ kg MS ou a variação de custo for ≤ 10⁻⁴. A pós-checagem exige as 11 restrições, os limites de inclusão, a reconciliação do custo e o piso de leite. A margem de segurança é de 0,5% por tentativa, com até três novas tentativas.</p>
+  <p>O LP fornece preços-sombra e custos reduzidos. Eles valem para a última linearização e não são uma prova de ótimo global do problema NASEM. O SLSQP do RuFaS não é o solver principal; ele é usado como referência na comparação.</p>
 </section>
 <section id="methodology-constraints" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-constraints">
   <h2 id="methodology-title-constraints">Restrições nutricionais</h2>
-  <p>As onze desigualdades abaixo são conferidas para a dieta formulada. Os limites individuais de inclusão são verificados à parte. Os percentuais da tabela usam a matéria seca total da ração.</p>
+  <p>As onze desigualdades abaixo são conferidas para a dieta formulada. No LP, energia e proteína usam coeficientes linearizados; cálcio, fósforo, FDN, FDN de forragem, gordura e consumo de MS usam coeficientes exatos. Os limites individuais de inclusão são verificados à parte. Os percentuais da tabela usam a matéria seca total da ração.</p>
   <div class="tablewrap"><table class="table method-constraint-table">
     <thead><tr><th scope="col">Restrição</th><th scope="col">Unidade</th><th scope="col">Condição de atendimento e origem</th></tr></thead>
     <tbody>
@@ -396,7 +460,7 @@ function translateFeedName(name) {
       <tr><th scope="row">Fósforo mínimo</th><td>g/dia</td><td>Oferta digestível calculada pelo RuFaS ≥ o maior valor entre a exigência NASEM e o fósforo de processo informado.</td></tr>
     </tbody>
   </table></div>
-  <p>Os totais de composição incluem proteína bruta e amido como informação. Aminoácidos não têm restrições próprias neste fluxo. A oferta de cálcio e fósforo exibida usa a mesma base digestível das restrições.</p>
+  <p>Os totais de composição incluem proteína bruta e amido como informação. Aminoácidos não têm restrições próprias neste fluxo. A oferta de cálcio e fósforo exibida usa a mesma base digestível das restrições. A validação final de todas as restrições é feita com as funções exatas do RuFaS.</p>
 </section>
 <section id="methodology-targets" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-targets">
   <h2 id="methodology-title-targets">Produção fixa e piso de leite</h2>
@@ -405,7 +469,7 @@ function translateFeedName(name) {
   <p class="method-equation" translate="no">leite_NEL = (EL_oferta − exigências não lactantes) ÷ energia por kg de leite</p>
   <p class="method-equation" translate="no">leite_MP = (PM_oferta − PM não lactante) × 0,69 ÷ (proteína verdadeira % ÷ 100 × 1000)</p>
   <p>O leite permitido é o menor valor entre as rotas de energia líquida (NEL) e proteína metabolizável (MP). A energia por kg de leite usa 0,0929 × gordura + (0,0547 ÷ 0,93) × proteína verdadeira + 0,0395 × lactose, em Mcal/kg. A eficiência de 0,69 converte proteína metabolizável em proteína do leite. O resultado é um teto do modelo NASEM 2021, não uma previsão biológica.</p>
-  <p>O solver linear (PuLP/CBC) resolve o mínimo custo com as exigências nutricionais e o piso de leite como restrições. O solver nativo do RuFaS permanece disponível apenas como referência, também com produção fixa e a custo mínimo.</p>
+  <p>No LP, as duas rotas são linearizadas e entram como restrições ≥ milk_ref. A solução só é aceita depois da checagem exata do leite permitido pela dieta final. O solver nativo do RuFaS permanece disponível apenas como referência, também com produção fixa e a custo mínimo.</p>
   <p>Os resultados têm um seletor entre por animal e por rebanho. No escopo do rebanho, os valores são multiplicados pela quantidade de animais informada.</p>
 </section>
 <section id="methodology-stages" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-stages">
@@ -421,12 +485,14 @@ function translateFeedName(name) {
   <p class="method-equation">EM = ED − 13,28 × CH₄[kg/dia] − 0,0146 × N[g/dia]</p>
   <p class="method-equation">EL = 0,66 × EM</p>
   <p>Nas equações, ED, EM e EL são energias digestível, metabolizável e líquida em Mcal/dia. O RuFaS calcula ED com a composição, a digestibilidade, o consumo, o peso e o amido. Subtrai as perdas de metano e urina antes de aplicar a eficiência de 0,66. O método converte o metano de g para kg e o nitrogênio urinário de kg para g.</p>
+  <p>Durante o SLP, metano e nitrogênio urinário ficam fixos na dieta de referência para manter o LP linear. Ao final, o RuFaS recalcula as emissões da dieta formulada; esses valores entram no potencial de leite e no resultado.</p>
   <p>Para substituir as estimativas, informe os dois valores em conjunto. Os valores automáticos são recalculados para a dieta final. O cálculo usa as funções do RuFaS de forma isolada, sem simular um lote (Pen), sua evolução diária ou os demais módulos ambientais.</p>
 </section>
 <section id="methodology-sensitivity" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-sensitivity">
   <h2 id="methodology-title-sensitivity">Análise de sensibilidade</h2>
-  <p>A aba Sensibilidade mostra os preços-sombra (duals) e os custos reduzidos do último LP. O preço-sombra indica quanto o custo mínimo muda por unidade adicional de uma restrição; o custo reduzido indica o efeito de forçar um alimento na dieta. Restrições com folga próxima de zero são marcadas como ativas.</p>
-  <p>Os cenários re-resolvem o mesmo problema de mínimo custo variando o preço ou a disponibilidade de um alimento. O solver padrão é o linear PuLP/CBC; a opção RuFaS usa o SLSQP para comparação. A produção atual e o piso de leite permanecem fixos e rígidos.</p>
+  <p>A aba Sensibilidade tem quatro sub-abas: Preço, Disponibilidade, Restrições e Alimentos. As sub-abas Restrições e Alimentos mostram os preços-sombra (duals) e os custos reduzidos do último LP.</p>
+  <p>O preço-sombra indica quanto o custo mínimo muda por unidade adicional de uma restrição; o custo reduzido indica o efeito de forçar um alimento na dieta.</p>
+  <p>As sub-abas Preço e Disponibilidade re-resolvem o mesmo problema de mínimo custo variando o preço ou a disponibilidade de um alimento. O solver padrão é o linear PuLP/CBC; a opção RuFaS usa o SLSQP para comparação. A produção atual e o piso de leite permanecem fixos e rígidos.</p>
   <p>Os duals são locais à última linearização do SLP. Para mudanças grandes, o resultado do cenário re-resolvido é mais confiável. Cenário inviável é exibido como inviável; a produção não é reduzida para baratear a dieta.</p>
 </section>
 <section id="methodology-comparison" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-comparison">
@@ -442,13 +508,16 @@ function translateFeedName(name) {
 </section>
 <section id="methodology-references" class="methodology-section" tabindex="-1" aria-labelledby="methodology-title-references">
   <h2 id="methodology-title-references">Limitações e referências</h2>
-  <p>A formulação cobre os dois perfis de vacas lactantes habilitados. Os resultados dependem dos dados informados, da composição catalogada, dos limites e da representatividade dos preços. A regressão Guelph verifica o cálculo computacional. A validação biológica e econômica em campo requer evidência independente.</p>
+  <p>A formulação cobre os perfis de vacas lactantes, novilhas e vaca seca. Os resultados dependem dos dados informados, da composição catalogada, dos limites e da representatividade dos preços. A regressão Guelph verifica o cálculo computacional. A validação biológica e econômica em campo requer evidência independente.</p>
+  <p>O LP é resolvido localmente pelo CBC e o SLP não prova ótimo global do problema NASEM. O resultado é a melhor solução linear encontrada após a pós-checagem exata.</p>
   <ul class="methodology-references">
     <li><a href="https://doi.org/10.17226/25806">NASEM (2021) · Nutrient Requirements of Dairy Cattle, 8ª edição</a></li>
     <li><a href="https://doi.org/10.17226/9825">NRC (2001) · Referência dos métodos de oferta mineral do RuFaS</a></li>
     <li><a href="https://github.com/RuminantFarmSystems/RuFaS">RuFaS · Código-fonte oficial</a></li>
     <li><a href="https://ruminantfarmsystems.github.io/RuFaS/">RuFaS · Documentação científica e técnica</a></li>
-    <li><a href="https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html">SciPy · Parâmetros e convergência do SLSQP</a></li>
+    <li><a href="https://coin-or.github.io/pulp/">PuLP · Modelagem de programação linear</a></li>
+    <li><a href="https://github.com/coin-or/Cbc">CBC · COIN-OR Branch and Cut</a></li>
+    <li><a href="https://docs.scipy.org/doc/scipy/reference/optimize.minimize-slsqp.html">SciPy · SLSQP (solver nativo de referência)</a></li>
     <li><a href="https://www.ipcc-nggip.iges.or.jp/public/2006gl/vol4.html">IPCC (2006) · Emissões de animais e manejo do esterco</a></li>
   </ul>
 </section>
@@ -569,7 +638,7 @@ function syncCategoryFields(){
 }
 let analysisHasRun=false;
 let calculationState='idle', requestVersion=0, activeRequest=null;
-function invalidateResult(){requestVersion++;$('errorBox').classList.add('hidden');$('runStatus').textContent='';document.querySelectorAll('[aria-invalid="true"]').forEach(field=>field.removeAttribute('aria-invalid'));if(activeRequest){activeRequest.abort();activeRequest=null;const button=$('run');button.disabled=false;$('runLabel').textContent=translateSource('Calcular dieta otimizada');}lastResult=null;lastConfiguration=null;calculationState='idle';if(analysisHasRun)$('resultsStatus').textContent=translateSource('Dados alterados. Execute a análise novamente para obter resultados atuais.');$('results').classList.add('hidden');$('resultContent').classList.add('hidden');$('printResults').disabled=true;resetComparisonResults();renderComparison();}
+function invalidateResult(){requestVersion++;$('errorBox').classList.add('hidden');$('runStatus').textContent='';document.querySelectorAll('[aria-invalid="true"]').forEach(field=>field.removeAttribute('aria-invalid'));if(activeRequest){activeRequest.abort();activeRequest=null;const button=$('run');button.disabled=false;$('runLabel').textContent=translateSource('Calcular dieta otimizada');}lastResult=null;lastConfiguration=null;calculationState='idle';if(analysisHasRun)$('resultsStatus').textContent=translateSource('Dados alterados. Execute a análise novamente para obter resultados atuais.');$('results').classList.add('hidden');$('resultContent').classList.add('hidden');$('printResults').disabled=true;resetSensitivityScenarios();renderSensitivity();resetComparisonResults();renderComparison();}
 const publicMessages = {
   unknown_route:'Recurso indisponível.', invalid_request_size:'O tamanho dos dados excede o limite ou a requisição está vazia.',
   cost_mismatch:'O custo calculado diverge do valor do solver. Revise os preços.',
@@ -911,8 +980,6 @@ Object.assign(i18nExtraMessages,{
  'RuFaS kg MS/dia':'RuFaS kg DM/day',
  'Folga LP':'LP slack',
  'Folga RuFaS':'RuFaS slack',
- 'Ativa LP':'LP binding',
- 'Ativa RuFaS':'RuFaS binding',
  'Consumo mínimo':'Minimum intake',
  'Consumo máximo':'Maximum intake',
  'Proteína metabolizável mínima':'Minimum metabolizable protein',
@@ -922,6 +989,40 @@ Object.assign(i18nExtraMessages,{
  'FDN de forragem':'Forage NDF',
  'A aba Comparação executa o solver linear PuLP/CBC e o solver nativo SLSQP do RuFaS no mesmo cenário: mesma produção atual, mesmos alimentos, preços, limites e exigências. O objetivo continua sendo apenas minimizar custo, com o piso de leite como restrição rígida.':'The Comparison tab runs the linear PuLP/CBC solver and the native RuFaS SLSQP solver in the same scenario: same current production, feeds, prices, bounds and requirements. The objective remains minimum cost only, with the milk floor as a hard constraint.',
  'A tela compara custo, DMI, leite permitido, ingredientes, folgas das restrições, contexto de FDN e tempo de execução. A comparação é diagnóstica: o LP usa re-linearização e margem de segurança, enquanto o SLSQP usa as funções não lineares diretamente. Nenhum dos dois prova ótimo global do NASEM.':'The screen compares cost, DMI, allowed milk, ingredients, constraint slacks, NDF context and runtime. The comparison is diagnostic: the LP uses re-linearization and a safety margin, while SLSQP uses the nonlinear functions directly. Neither proves a global optimum of NASEM.'
+});
+Object.assign(i18nExtraMessages,{
+ 'Preço':'Price',
+ 'Disponibilidade':'Availability',
+ 'Restrições':'Constraints',
+ 'Alimentos':'Feeds',
+ 'Mostrar todas':'Show all',
+ 'Mostrar todos':'Show all',
+ 'Impacto':'Impact',
+ 'Custo (R$/kg MS)':'Cost (R$/kg DM)',
+ 'Viável':'Feasible',
+ 'Inviável':'Infeasible',
+ 'Erro':'Error',
+ 'Alterar limites':'Change bounds',
+ 'Base':'Baseline',
+ 'Excluir':'Exclude',
+ 'Cenário':'Scenario',
+ 'Status':'Status',
+ 'Custo/dia':'Cost/day',
+ 'Δ custo':'Δ cost',
+ 'Δ %':'Δ %',
+ 'MS ingerida':'Dry matter intake',
+ 'Leite permitido':'Allowed milk',
+ 'Margem':'Margin',
+ 'Variações de preço (%)':'Price variations (%)',
+ 'Mín. kg MS/dia':'Min. kg DM/day',
+ 'Máx. kg MS/dia':'Max. kg DM/day',
+ 'Calcule uma dieta.':'Calculate a ration.',
+ 'Executar':'Run',
+ 'Selecione um alimento válido.':'Select a valid feed.',
+ 'Executando análise…':'Running analysis…',
+ 'Informe o mínimo ou o máximo para o cenário de limite.':'Enter the minimum or maximum for the bound scenario.',
+ 'Informe pelo menos uma variação de preço.':'Enter at least one price variation.',
+ 'Variação de preço inválida.':'Invalid price variation.'
 });
 Object.assign(i18nExtraMessages,{
  'A dieta atual é opcional. Informe os alimentos e as quantidades em kg de matéria seca por animal/dia para comparar as duas dietas.':'The current ration is optional. Enter ingredients and dry matter amounts per animal per day to compare the two rations.',
@@ -1105,6 +1206,59 @@ Object.assign(i18nExtraMessages,{
  'Gordura do leite':'Milk fat',
  'Proteína do leite':'Milk protein',
  'Lactose do leite':'Milk lactose'
+});
+Object.assign(i18nExtraMessages,{
+ 'Onde o RuFaS entra e onde não entra':'Where RuFaS is used and where it is not',
+ 'Formulação do LP':'LP formulation',
+ 'Solver linear: PuLP/CBC e SLP':'Linear solver: PuLP/CBC and SLP',
+ 'O NutriPlan formula dietas de mínimo custo para bovinos leiteiros. O solver principal é um programa linear resolvido com PuLP/CBC. O RuFaS fornece a composição dos alimentos, as exigências NASEM 2021, as emissões, o potencial de leite e a validação exata da dieta.':'NutriPlan formulates minimum-cost rations for dairy cattle. The main solver is a linear program solved with PuLP/CBC. RuFaS provides feed composition, NASEM 2021 requirements, emissions, milk potential and the exact ration validation.',
+ 'O problema tem um único objetivo: minimizar o custo. A produção atual é uma restrição rígida, não uma meta a maximizar. O solver nativo do RuFaS (SLSQP) permanece apenas como referência.':'The problem has a single objective: minimize cost. Current production is a hard constraint, not a target to maximize. The native RuFaS solver (SLSQP) remains only as a reference.',
+ 'Calcular as exigências NASEM':'Calculate NASEM requirements',
+ 'Montar e resolver o LP':'Build and solve the LP',
+ 'Validar a dieta com o RuFaS':'Validate the ration with RuFaS',
+ 'O NASEM 2021 é a oitava edição de Nutrient Requirements of Dairy Cattle. O RuFaS implementa essas equações e é usado pelo NutriPlan como biblioteca de nutrição animal. Ele não é executado como simulador completo da fazenda.':'NASEM 2021 is the eighth edition of Nutrient Requirements of Dairy Cattle. RuFaS implements these equations and is used by NutriPlan as an animal nutrition library. It is not run as a full farm simulation.',
+ 'O cálculo nutricional estima o que o animal requer e o que a dieta fornece. A otimização é feita separadamente pelo LP, que busca a combinação de ingredientes de menor custo que satisfaça as restrições.':'The nutritional calculation estimates what the animal requires and what the ration supplies. Optimization is performed separately by the LP, which seeks the lowest-cost ingredient combination that satisfies the constraints.',
+ 'Entra no RuFaS':'Uses RuFaS',
+ 'Não entra no RuFaS':'Does not use RuFaS',
+ 'Catálogo de composição dos alimentos':'Feed composition catalog',
+ 'Otimização principal (LP/PuLP-CBC)':'Main optimization (LP/PuLP-CBC)',
+ 'Exigências NASEM 2021':'NASEM 2021 requirements',
+ 'Preços dos alimentos':'Feed prices',
+ 'Oferta de NEL, MP, cálcio, fósforo, FDN e gordura':'Supply of NEL, MP, calcium, phosphorus, NDF and fat',
+ 'Perfis animais e dados do NutriPlan':'Animal profiles and NutriPlan data',
+ 'Emissões de metano e nitrogênio urinário':'Methane and urinary nitrogen emissions',
+ 'Montagem do LP e algoritmo SLP':'LP assembly and SLP algorithm',
+ 'Potencial de leite':'Milk potential',
+ 'Sensibilidade, comparação e interface':'Sensitivity, comparison and interface',
+ 'Validação exata das restrições':'Exact constraint validation',
+ 'Simulação completa da fazenda':'Full farm simulation',
+ 'Solver nativo SLSQP de referência':'Native SLSQP reference solver',
+ 'Para cada alimento i, xᵢ é a quantidade em kg de matéria seca por animal/dia, pᵢ é o preço por kg de matéria natural, dᵢ = MSᵢ(%)/100 é a fração de matéria seca e qᵢ = xᵢ/dᵢ é a quantidade em kg de matéria natural por animal/dia. A participação na dieta é 100 × xᵢ ÷ Σxᵢ.':'For each feed i, xᵢ is the amount in kg of dry matter per animal/day, pᵢ is the price per kg as-fed, dᵢ = DMᵢ(%)/100 is the dry matter fraction, and qᵢ = xᵢ/dᵢ is the amount in kg as-fed per animal/day. The ration share is 100 × xᵢ ÷ Σxᵢ.',
+ 'Restrições lineares do LP:':'LP linear constraints:',
+ 'Cálcio, fósforo, FDN, FDN de forragem, gordura e consumo de MS usam coeficientes exatos da composição. Energia líquida, proteína metabolizável e tetos de leite usam coeficientes linearizados, como descrito na seção do solver.':'Calcium, phosphorus, NDF, forage NDF, fat and dry matter intake use exact composition coefficients. Net energy, metabolizable protein and milk ceilings use linearized coefficients, as described in the solver section.',
+ 'O modelo é escrito com PuLP e resolvido pelo CBC. Como energia e proteína dependem da dieta de forma não linear, o NutriPlan usa SLP (programação linear sucessiva): lineariza as funções em torno da dieta de referência, resolve o LP e reavalia a solução com as funções exatas do RuFaS.':'The model is written with PuLP and solved by CBC. Because energy and protein depend nonlinearly on the ration, NutriPlan uses SLP (successive linear programming): it linearizes the functions around the reference ration, solves the LP and re-evaluates the solution with the exact RuFaS functions.',
+ 'Algoritmo:':'Algorithm:',
+ 'partir da dieta anterior ou de uma alocação inicial dentro dos limites;':'start from the previous ration or an initial allocation within bounds;',
+ 'calcular a FDN da dieta e as exigências NASEM;':'calculate ration NDF and NASEM requirements;',
+ 'linearizar NEL, MP e os dois tetos de leite;':'linearize NEL, MP and the two milk ceilings;',
+ 'resolver o LP com PuLP/CBC;':'solve the LP with PuLP/CBC;',
+ 'avaliar a solução com as restrições exatas, emissões e potencial de leite do RuFaS;':'evaluate the solution with the exact RuFaS constraints, emissions and milk potential;',
+ 'se o piso ou alguma restrição exata falhar, aplicar margem de segurança e resolver novamente;':'if the floor or an exact constraint fails, apply a safety margin and solve again;',
+ 'atualizar a dieta de referência e repetir até convergir.':'update the reference ration and repeat until convergence.',
+ 'Critérios: no máximo 10 iterações; convergência quando a maior variação em xᵢ for ≤ 10⁻³ kg MS ou a variação de custo for ≤ 10⁻⁴. A pós-checagem exige as 11 restrições, os limites de inclusão, a reconciliação do custo e o piso de leite. A margem de segurança é de 0,5% por tentativa, com até três novas tentativas.':'Criteria: at most 10 iterations; convergence when the largest change in xᵢ is ≤ 10⁻³ kg DM or the cost change is ≤ 10⁻⁴. The post-check requires the 11 constraints, feed bounds, cost reconciliation and the milk floor. The safety margin is 0.5% per attempt, with up to three retries.',
+ 'O LP fornece preços-sombra e custos reduzidos. Eles valem para a última linearização e não são uma prova de ótimo global do problema NASEM. O SLSQP do RuFaS não é o solver principal; ele é usado como referência na comparação.':'The LP provides shadow prices and reduced costs. They apply to the last linearization and are not proof of a global optimum of the NASEM problem. The RuFaS SLSQP is not the main solver; it is used as a reference in the comparison.',
+ 'As onze desigualdades abaixo são conferidas para a dieta formulada. No LP, energia e proteína usam coeficientes linearizados; cálcio, fósforo, FDN, FDN de forragem, gordura e consumo de MS usam coeficientes exatos. Os limites individuais de inclusão são verificados à parte. Os percentuais da tabela usam a matéria seca total da ração.':'The eleven inequalities below are checked for the formulated ration. In the LP, energy and protein use linearized coefficients; calcium, phosphorus, NDF, forage NDF, fat and dry matter intake use exact coefficients. Individual inclusion bounds are checked separately. Percentages in the table use total ration dry matter.',
+ 'Os totais de composição incluem proteína bruta e amido como informação. Aminoácidos não têm restrições próprias neste fluxo. A oferta de cálcio e fósforo exibida usa a mesma base digestível das restrições. A validação final de todas as restrições é feita com as funções exatas do RuFaS.':'Composition totals include crude protein and starch as information. Amino acids have no separate constraints in this flow. The displayed calcium and phosphorus supply uses the same digestible basis as the constraints. Final validation of all constraints uses the exact RuFaS functions.',
+ 'No LP, as duas rotas são linearizadas e entram como restrições ≥ milk_ref. A solução só é aceita depois da checagem exata do leite permitido pela dieta final. O solver nativo do RuFaS permanece disponível apenas como referência, também com produção fixa e a custo mínimo.':'In the LP, both routes are linearized and enter as ≥ milk_ref constraints. The solution is accepted only after the exact check of the milk allowed by the final ration. The native RuFaS solver remains available only as a reference, also with fixed production and minimum cost.',
+ 'Durante o SLP, metano e nitrogênio urinário ficam fixos na dieta de referência para manter o LP linear. Ao final, o RuFaS recalcula as emissões da dieta formulada; esses valores entram no potencial de leite e no resultado.':'During SLP, methane and urinary nitrogen are frozen at the reference ration to keep the LP linear. At the end, RuFaS recalculates the emissions of the formulated ration; these values enter the milk potential and the result.',
+ 'A aba Sensibilidade tem quatro sub-abas: Preço, Disponibilidade, Restrições e Alimentos. As sub-abas Restrições e Alimentos mostram os preços-sombra (duals) e os custos reduzidos do último LP.':'The Sensitivity tab has four sub-tabs: Price, Availability, Constraints and Feeds. The Constraints and Feeds sub-tabs show the shadow prices (duals) and reduced costs of the last LP.',
+ 'O preço-sombra indica quanto o custo mínimo muda por unidade adicional de uma restrição; o custo reduzido indica o efeito de forçar um alimento na dieta.':'The shadow price indicates how much the minimum cost changes per additional unit of a constraint; the reduced cost indicates the effect of forcing a feed into the ration.',
+ 'As sub-abas Preço e Disponibilidade re-resolvem o mesmo problema de mínimo custo variando o preço ou a disponibilidade de um alimento. O solver padrão é o linear PuLP/CBC; a opção RuFaS usa o SLSQP para comparação. A produção atual e o piso de leite permanecem fixos e rígidos.':'The Price and Availability sub-tabs re-solve the same minimum-cost problem by varying a feed price or availability. The default solver is linear PuLP/CBC; the RuFaS option uses SLSQP for comparison. Current production and the milk floor remain fixed and hard.',
+ 'A formulação cobre os perfis de vacas lactantes, novilhas e vaca seca. Os resultados dependem dos dados informados, da composição catalogada, dos limites e da representatividade dos preços. A regressão Guelph verifica o cálculo computacional. A validação biológica e econômica em campo requer evidência independente.':'The formulation covers lactating cows, heifers and dry cows. Results depend on the entered data, catalog composition, bounds and price representativeness. The Guelph regression verifies the computational calculation. Biological and economic field validation requires independent evidence.',
+ 'O LP é resolvido localmente pelo CBC e o SLP não prova ótimo global do problema NASEM. O resultado é a melhor solução linear encontrada após a pós-checagem exata.':'The LP is solved locally by CBC and SLP does not prove a global optimum of the NASEM problem. The result is the best linear solution found after the exact post-check.',
+ 'PuLP · Modelagem de programação linear':'PuLP · Linear programming modeling',
+ 'CBC · COIN-OR Branch and Cut':'CBC · COIN-OR Branch and Cut',
+ 'SciPy · SLSQP (solver nativo de referência)':'SciPy · SLSQP (native reference solver)'
 });
 const i18nEnglishToPtBr = Object.fromEntries([...Object.entries(i18nMessages),...Object.entries(i18nExtraMessages)].map(([source,target])=>[target,source]));
 let activeLocale = document.documentElement.lang === 'en-US' ? 'en-US' : 'pt-BR';
@@ -1512,6 +1666,7 @@ async function runOptimization(){
   lastResult=res;
   lastConfiguration=payload;
   showResults(res);
+  resetSensitivityScenarios();
   renderSensitivity();
   resetComparisonResults();
   renderComparison();
@@ -1615,6 +1770,10 @@ function showResults(r){
  $('requirementsStatus').textContent=translateSource('Exigências calculadas. Veja em Resultados.');
  renderResultSections(r);
 }
+const sensitivityTabNames=['price','availability','constraints','feeds'];
+let activeSensitivityTab='price';
+function sensitivityTabId(name){return 'sensitivityTab'+name.charAt(0).toUpperCase()+name.slice(1);}
+function sensitivityPanelId(name){return 'sensitivityPanel'+name.charAt(0).toUpperCase()+name.slice(1);}
 function sensitivityFeedOptions(){
  const feeds=(lastConfiguration?.feeds||[]).filter(item=>item&&item.available!==false);
  return feeds.map(item=>{
@@ -1622,14 +1781,102 @@ function sensitivityFeedOptions(){
   return {id:Number(item.rufas_id),name:ingredientName(item.rufas_id,feed?feed.name:String(item.rufas_id))};
  });
 }
-function updateSensitivityMode(){
- const mode=$('sensitivityMode')?.value||'price';
- const price=mode==='price';
- $('sensitivityPriceField')?.classList.toggle('hidden',!price);
- $('sensitivityAvailabilityField')?.classList.toggle('hidden',price);
- const bound=!price&&$('sensitivityAvailability')?.value==='bound';
- $('sensitivityBoundMinField')?.classList.toggle('hidden',!bound);
- $('sensitivityBoundMaxField')?.classList.toggle('hidden',!bound);
+function selectSensitivityTab(name,focus=false){
+ if(!sensitivityTabNames.includes(name))name='price';
+ activeSensitivityTab=name;
+ for(const key of sensitivityTabNames){
+  const tab=$(sensitivityTabId(key)),panel=$(sensitivityPanelId(key)),selected=key===name;
+  if(tab){tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;}
+  if(panel)panel.classList.toggle('hidden',!selected);
+ }
+ if(focus){const tab=$(sensitivityTabId(name));if(tab)tab.focus();}
+}
+function onSensitivityTabKeydown(event){
+ const tab=event.target.closest('[data-sensitivity-tab]');if(!tab)return;
+ const index=sensitivityTabNames.indexOf(tab.dataset.sensitivityTab);let next;
+ if(event.key==='ArrowRight')next=(index+1)%sensitivityTabNames.length;
+ else if(event.key==='ArrowLeft')next=(index+sensitivityTabNames.length-1)%sensitivityTabNames.length;
+ else if(event.key==='Home')next=0;
+ else if(event.key==='End')next=sensitivityTabNames.length-1;
+ else return;
+ event.preventDefault();selectSensitivityTab(sensitivityTabNames[next],true);
+}
+function scenarioStatus(status){
+ const value=String(status||'').toLowerCase();
+ if(value==='success')return `<span class="status-badge ok">${esc(translateSource('Viável'))}</span>`;
+ if(['constraint_violation','solver_failure','invalid_price'].includes(value))return `<span class="status-badge error">${esc(translateSource('Inviável'))}</span>`;
+ return `<span class="status-badge error">${esc(translateSource('Erro'))}</span>`;
+}
+function sensitivityScenarioLabel(item){
+ const label=String(item.label||'—');
+ if(label.startsWith('price variation'))return (activeLocale==='en-US'?'Price ':'Preço ')+label.replace('price variation','').trim();
+ if(label==='availability baseline')return translateSource('Base');
+ if(label==='availability exclude')return translateSource('Excluir');
+ if(label==='availability bound'){
+  const modification=item.modification||{};
+  const minimum=Number(modification.new_minimum_kg_dm),maximum=Number(modification.new_maximum_kg_dm);
+  if(Number.isFinite(minimum)||Number.isFinite(maximum)){
+   return `${translateSource('Alterar limites')}: ${Number.isFinite(minimum)?fmt(minimum,2):'—'}–${Number.isFinite(maximum)?fmt(maximum,2):'—'}`;
+  }
+  return translateSource('Alterar limites');
+ }
+ return label;
+}
+function signedMoney(value,currency){
+ const number=Number(value);
+ if(!Number.isFinite(number))return '—';
+ const text=formatMoney(number,currency);
+ return number>0?'+'+text:text;
+}
+function renderSensitivityScenarioRows(data,tbodyId){
+ const body=$(tbodyId);if(!body)return;
+ const experiments=Array.isArray(data.experiments)?data.experiments:[];
+ body.innerHTML=experiments.map(item=>{
+  const potential=item.milk_potential||{};
+  const allowed=Number(potential.allowed_kg_day),margin=Number(potential.margin_kg_day);
+  const isBaseline=String(item.label||'').includes('+0%')||item.label==='availability baseline';
+  return `<tr class="${isBaseline?'is-baseline':''}"><td>${esc(sensitivityScenarioLabel(item))}</td><td>${scenarioStatus(item.status)}</td><td class="num">${Number.isFinite(Number(item.cost_day))?formatMoney(item.cost_day,item.currency):'—'}</td><td class="num">${signedMoney(item.cost_difference,item.currency)}</td><td class="num">${Number.isFinite(Number(item.cost_difference_pct))?((item.cost_difference_pct>0?'+':'')+fmt(item.cost_difference_pct,2)+'%'):'—'}</td><td class="num">${Number.isFinite(Number(item.dmi))?fmt(item.dmi,3):'—'}</td><td class="num">${Number.isFinite(allowed)?fmt(allowed,3):'—'}</td><td class="num">${Number.isFinite(margin)?((margin>=0?'+':'')+fmt(margin,3)):'—'}</td></tr>`;
+ }).join('')||'<tr><td colspan="8">—</td></tr>';
+}
+function fillSensitivityFeeds(){
+ const feeds=sensitivityFeedOptions();
+ for(const id of ['sensitivityPriceFeed','sensitivityAvailabilityFeed']){
+  const select=$(id);if(!select)continue;
+  const current=select.value;
+  select.innerHTML=feeds.map(feed=>`<option value="${esc(feed.id)}">${esc(feed.name)}</option>`).join('');
+  if(feeds.some(feed=>String(feed.id)===String(current)))select.value=current;
+ }
+ for(const id of ['sensitivityPriceRun','sensitivityAvailabilityRun']){
+  const button=$(id);if(button)button.disabled=!feeds.length;
+ }
+}
+function sensitivityUnitLabel(unit){
+ return String(unit||'').replace('BRL','R$').replace('percentage point','%').replace('constraint unit','unidade').replace('kg DM','kg MS').replace('kg milk',activeLocale==='en-US'?'kg milk':'kg leite');
+}
+function renderSensitivityShadowPrices(){
+ const body=$('sensitivityShadowRows');if(!body)return;
+ const showAll=Boolean($('sensitivityShadowShowAll')?.checked);
+ const items=(lastResult?.sensitivity?.shadow_prices||[]).map(item=>{
+  const normalized=Number(item.normalized_per_percent);
+  const useNormalized=Number.isFinite(normalized);
+  const value=useNormalized?normalized:Number(item.marginal_cost_if_tightened??item.dual);
+  const unit=useNormalized?(item.normalized_unit||'R$/%'):(item.unit||'');
+  return {...item,impact:value,impactUnit:sensitivityUnitLabel(unit)};
+ }).filter(item=>showAll||item.binding||(Number.isFinite(item.impact)&&Math.abs(item.impact)>1e-9));
+ items.sort((a,b)=>Math.abs(Number(b.impact)||0)-Math.abs(Number(a.impact)||0));
+ body.innerHTML=items.map(item=>`<tr><td>${esc(translateSource(item.label||item.constraint))}</td><td class="num">${Number.isFinite(Number(item.slack))?fmt(Number(item.slack),4):'—'}</td><td class="num">${Number.isFinite(item.impact)?fmt(item.impact,4)+' '+esc(item.impactUnit):'—'}</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>';
+}
+function renderSensitivityReducedCosts(){
+ const body=$('sensitivityReducedRows');if(!body)return;
+ const showAll=Boolean($('sensitivityReducedShowAll')?.checked);
+ const items=(lastResult?.sensitivity?.reduced_costs||[]).filter(item=>showAll||item.in_diet||(Number.isFinite(Number(item.reduced_cost))&&Math.abs(Number(item.reduced_cost))>1e-9));
+ items.sort((a,b)=>Math.abs(Number(b.reduced_cost)||0)-Math.abs(Number(a.reduced_cost)||0));
+ body.innerHTML=items.map(item=>`<tr><td>${esc(ingredientName(item.rufas_id,item.name))}</td><td class="num">${Number.isFinite(Number(item.kg_dm))?fmt(Number(item.kg_dm),3):'—'}</td><td class="num">${Number.isFinite(Number(item.reduced_cost))?fmt(Number(item.reduced_cost),4):'—'}</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>';
+}
+function updateSensitivityAvailabilityFields(){
+ const bound=$('sensitivityAvailabilityKind')?.value==='bound';
+ $('sensitivityAvailabilityMinField')?.classList.toggle('hidden',!bound);
+ $('sensitivityAvailabilityMaxField')?.classList.toggle('hidden',!bound);
 }
 function renderSensitivity(){
  const empty=$('sensitivityEmpty'),content=$('sensitivityContent');
@@ -1637,40 +1884,12 @@ function renderSensitivity(){
  const available=Boolean(lastResult&&lastResult.ok);
  empty.classList.toggle('hidden',available);
  content.classList.toggle('hidden',!available);
- if(!available){
-  empty.textContent=translateSource('Calcule uma dieta para ver os duals e executar cenários.');
-  return;
- }
- const sensitivity=lastResult.sensitivity,note=$('sensitivityNote');
- if(sensitivity){
-  note.textContent=activeLocale==='pt-BR'
-   ?'Duals da última linearização do LP; válidos localmente. Restrições percentuais usam a expressão da restrição e o valor normalizado por 1%.'
-   :translateSource(sensitivity.notes||'Duals locais da última linearização do LP.');
-  $('shadowPriceRows').innerHTML=(sensitivity.shadow_prices||[]).map(item=>{
-   const dual=Number(item.dual),marginal=Number(item.marginal_cost_if_tightened),slack=Number(item.slack);
-   return `<tr><td>${esc(translateSource(item.label||item.constraint))}</td><td>${Number.isFinite(dual)?fmt(dual,5):'—'}</td><td>${esc(item.unit||'')}</td><td>${Number.isFinite(marginal)?fmt(marginal,5):'—'}</td><td>${Number.isFinite(slack)?fmt(slack,4):'—'}</td><td>${item.binding?'✓':'—'}</td></tr>`;
-  }).join('')||'<tr><td colspan="6">—</td></tr>';
-  $('reducedCostRows').innerHTML=(sensitivity.reduced_costs||[]).map(item=>{
-   const reduced=Number(item.reduced_cost),amount=Number(item.kg_dm);
-   return `<tr><td>${esc(ingredientName(item.rufas_id,item.name))}</td><td>${Number.isFinite(reduced)?fmt(reduced,5):'—'}</td><td>${Number.isFinite(amount)?fmt(amount,3):'—'}</td><td>${item.in_diet?translateSource('Na dieta'):translateSource('Fora da dieta')}</td></tr>`;
-  }).join('')||'<tr><td colspan="4">—</td></tr>';
- }else{
-  note.textContent=translateSource('Duals disponíveis apenas no solver linear.');
-  $('shadowPriceRows').innerHTML='<tr><td colspan="6">—</td></tr>';
-  $('reducedCostRows').innerHTML='<tr><td colspan="4">—</td></tr>';
- }
- const feeds=sensitivityFeedOptions(),select=$('sensitivityFeed');
- if(select){
-  const current=select.value;
-  select.innerHTML=feeds.map(feed=>`<option value="${esc(feed.id)}">${esc(feed.name)}</option>`).join('');
-  if(feeds.some(feed=>String(feed.id)===String(current)))select.value=current;
- }
- const run=$('sensitivityRun');
- if(run)run.disabled=!feeds.length;
- const status=$('sensitivityStatus');
- if(!feeds.length&&status){status.textContent=translateSource('A seleção automática não permite variar um alimento específico. Selecione ingredientes manualmente.');status.dataset.noFeeds='1';}
- else if(status&&status.dataset.noFeeds==='1'){status.textContent='';delete status.dataset.noFeeds;}
- updateSensitivityMode();
+ if(!available){empty.textContent=translateSource('Calcule uma dieta.');return;}
+ fillSensitivityFeeds();
+ renderSensitivityShadowPrices();
+ renderSensitivityReducedCosts();
+ selectSensitivityTab(activeSensitivityTab);
+ updateSensitivityAvailabilityFields();
 }
 function parseSensitivityNumbers(value){
  const parts=String(value||'').split(',').map(item=>item.trim()).filter(Boolean);
@@ -1681,71 +1900,60 @@ function parseSensitivityNumbers(value){
   return number;
  });
 }
-function renderSensitivityResults(data){
- const summary=$('sensitivitySummary'),rows=$('sensitivityScenarioRows');
- const experiments=Array.isArray(data.experiments)?data.experiments:[];
- if(summary){
-  const summaryData=data.summary||{};
-  const cards=[
-   {label:'Experimentos',value:String(summaryData.total??experiments.length)},
-   {label:'Viáveis',value:String(summaryData.feasible??'—')},
-   {label:'Inviáveis',value:String(summaryData.infeasible??'—')},
-   {label:'Custo mínimo',value:Number.isFinite(summaryData.min_cost_day)?formatMoney(summaryData.min_cost_day,experiments[0]?.currency):'—'},
-   {label:'Custo máximo',value:Number.isFinite(summaryData.max_cost_day)?formatMoney(summaryData.max_cost_day,experiments[0]?.currency):'—'},
-   {label:'Variação de custo',value:Number.isFinite(summaryData.cost_variation_pct)?`${fmt(summaryData.cost_variation_pct,2)}%`:'—'}
-  ];
-  summary.innerHTML=cards.map(card=>`<article class="result-metric"><span class="k">${esc(translateSource(card.label))}</span><strong class="v">${esc(card.value)}</strong></article>`).join('');
- }
- if(rows){
-  rows.innerHTML=experiments.map(item=>{
-   const potential=item.milk_potential||{};
-   const allowed=Number(potential.allowed_kg_day),margin=Number(potential.margin_kg_day);
-   let label=item.label||'—';
-   if(String(label).startsWith('price variation'))label=(activeLocale==='en-US'?'Price ':'Preço ')+String(label).replace('price variation','').trim();
-   else if(label==='availability baseline')label=translateSource('Base');
-   else if(label==='availability exclude')label=translateSource('Excluir');
-   else if(label==='availability bound')label=translateSource('Alterar limites');
-   return `<tr><td>${esc(label)}</td><td>${esc(item.status||'—')}</td><td>${Number.isFinite(item.cost_day)?formatMoney(item.cost_day,item.currency):'—'}</td><td>${Number.isFinite(item.cost_difference)?formatMoney(item.cost_difference,item.currency):'—'}</td><td>${Number.isFinite(item.cost_difference_pct)?fmt(item.cost_difference_pct,2)+'%':'—'}</td><td>${Number.isFinite(item.dmi)?fmt(item.dmi,3):'—'}</td><td>${Number.isFinite(allowed)?fmt(allowed,3):'—'}</td><td>${Number.isFinite(margin)?((margin>=0?'+':'')+fmt(margin,3)):'—'}</td></tr>`;
-  }).join('')||'<tr><td colspan="8">—</td></tr>';
- }
-}
-async function runSensitivity(){
- const button=$('sensitivityRun'),status=$('sensitivityStatus');
+async function runPriceSensitivity(){
+ const button=$('sensitivityPriceRun'),status=$('sensitivityPriceStatus');
  if(!lastConfiguration||!button)return;
- const feedId=Number($('sensitivityFeed').value);
+ const feedId=Number($('sensitivityPriceFeed').value);
  if(!Number.isInteger(feedId)||feedId<=0){if(status)status.textContent=translateSource('Selecione um alimento válido.');return;}
- const mode=$('sensitivityMode').value,solver=$('sensitivitySolver').value;
  let variations;
- try{
-  if(mode==='price'){
-   variations=parseSensitivityNumbers($('sensitivityVariations').value);
-  }else{
-   const kind=$('sensitivityAvailability').value;
-   if(kind==='baseline')variations=[{type:'baseline'}];
-   else if(kind==='exclude')variations=[{type:'exclude'}];
-   else{
-    const minimum=$('sensitivityMin').value.trim(),maximum=$('sensitivityMax').value.trim();
-    if(!minimum&&!maximum)throw Error(translateSource('Informe o mínimo ou o máximo para o cenário de limite.'));
-    const variation={type:'bound'};
-    if(minimum)variation.minimum_kg_dm=Number(minimum.replace(',','.'));
-    if(maximum)variation.maximum_kg_dm=Number(maximum.replace(',','.'));
-    variations=[variation];
-   }
-  }
- }catch(error){if(status)status.textContent=localMessage(error);return;}
+ try{variations=parseSensitivityNumbers($('sensitivityPriceVariations').value);}catch(error){if(status)status.textContent=localMessage(error);return;}
  button.disabled=true;if(status)status.textContent=translateSource('Executando análise…');
  try{
-  const response=await fetch('/api/sensitivity-analysis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({solver,mode:mode==='price'?'price_sensitivity':'availability_sensitivity',configuration:lastConfiguration,rufas_id:feedId,variations})});
+  const response=await fetch('/api/sensitivity-analysis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({solver:$('sensitivityPriceSolver').value,mode:'price_sensitivity',configuration:lastConfiguration,rufas_id:feedId,variations})});
   const data=await response.json();
   if(!response.ok||!data.ok)throw Error(apiMessage(data));
-  renderSensitivityResults(data);
-  if(status)status.textContent=translateSource('Análise concluída.');
+  renderSensitivityScenarioRows(data,'sensitivityPriceRows');
+  if(status)status.textContent='';
  }catch(error){if(status)status.textContent=localMessage(error);}
  finally{button.disabled=false;}
 }
-$('sensitivityMode').addEventListener('change',updateSensitivityMode);
-$('sensitivityAvailability').addEventListener('change',updateSensitivityMode);
-$('sensitivityRun').addEventListener('click',runSensitivity);
+async function runAvailabilitySensitivity(){
+ const button=$('sensitivityAvailabilityRun'),status=$('sensitivityAvailabilityStatus');
+ if(!lastConfiguration||!button)return;
+ const feedId=Number($('sensitivityAvailabilityFeed').value);
+ if(!Number.isInteger(feedId)||feedId<=0){if(status)status.textContent=translateSource('Selecione um alimento válido.');return;}
+ const kind=$('sensitivityAvailabilityKind').value;let variations;
+ if(kind==='baseline')variations=[{type:'baseline'}];
+ else if(kind==='exclude')variations=[{type:'exclude'}];
+ else{
+  const minimum=$('sensitivityAvailabilityMin').value.trim(),maximum=$('sensitivityAvailabilityMax').value.trim();
+  if(!minimum&&!maximum){if(status)status.textContent=translateSource('Informe o mínimo ou o máximo para o cenário de limite.');return;}
+  const variation={type:'bound'};
+  if(minimum)variation.minimum_kg_dm=Number(minimum.replace(',','.'));
+  if(maximum)variation.maximum_kg_dm=Number(maximum.replace(',','.'));
+  variations=[variation];
+ }
+ button.disabled=true;if(status)status.textContent=translateSource('Executando análise…');
+ try{
+  const response=await fetch('/api/sensitivity-analysis',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({solver:$('sensitivityAvailabilitySolver').value,mode:'availability_sensitivity',configuration:lastConfiguration,rufas_id:feedId,variations})});
+  const data=await response.json();
+  if(!response.ok||!data.ok)throw Error(apiMessage(data));
+  renderSensitivityScenarioRows(data,'sensitivityAvailabilityRows');
+  if(status)status.textContent='';
+ }catch(error){if(status)status.textContent=localMessage(error);}
+ finally{button.disabled=false;}
+}
+function resetSensitivityScenarios(){
+ for(const id of ['sensitivityPriceRows','sensitivityAvailabilityRows']){const element=$(id);if(element)element.innerHTML='';}
+ for(const id of ['sensitivityPriceStatus','sensitivityAvailabilityStatus']){const element=$(id);if(element)element.textContent='';}
+}
+$('sensitivityTabs').addEventListener('click',event=>{const tab=event.target.closest('[data-sensitivity-tab]');if(tab)selectSensitivityTab(tab.dataset.sensitivityTab);});
+$('sensitivityTabs').addEventListener('keydown',onSensitivityTabKeydown);
+$('sensitivityPriceRun').addEventListener('click',runPriceSensitivity);
+$('sensitivityAvailabilityRun').addEventListener('click',runAvailabilitySensitivity);
+$('sensitivityAvailabilityKind').addEventListener('change',updateSensitivityAvailabilityFields);
+$('sensitivityShadowShowAll').addEventListener('change',renderSensitivityShadowPrices);
+$('sensitivityReducedShowAll').addEventListener('change',renderSensitivityReducedCosts);
 
 const comparisonConstraintLabels={
  NASEM_net_energy_constraint:'Energia líquida',
@@ -1817,8 +2025,8 @@ function renderComparisonResults(data){
  $('comparisonIngredientRows').innerHTML=(diff.ingredients||[]).map(item=>`<tr><td>${esc(ingredientName(item.rufas_id,item.name))}</td><td>${value(item.linear_kg_dm)}</td><td>${value(item.native_kg_dm)}</td><td>${delta(item.difference)}</td></tr>`).join('')||'<tr><td colspan="4">—</td></tr>';
  $('comparisonConstraintRows').innerHTML=(diff.constraints||[]).map(item=>{
   const label=comparisonConstraintLabels[item.name]||item.name;
-  return `<tr><td>${esc(translateSource(label))}</td><td>${value(item.linear_slack,4)}</td><td>${value(item.native_slack,4)}</td><td>${delta(item.difference,4)}</td><td>${item.linear_binding?'✓':'—'}</td><td>${item.native_binding?'✓':'—'}</td></tr>`;
- }).join('')||'<tr><td colspan="6">—</td></tr>';
+  return `<tr><td>${esc(translateSource(label))}</td><td>${value(item.linear_slack,4)}</td><td>${value(item.native_slack,4)}</td><td>${delta(item.difference,4)}</td></tr>`;
+ }).join('')||'<tr><td colspan="4">—</td></tr>';
 }
 async function runComparison(){
  const button=$('comparisonRun'),status=$('comparisonStatus');

@@ -499,9 +499,22 @@ body.simple-ui .result-overview .metrics,body.simple-ui #bars{display:grid}
 .sensitivity-card h2{margin:0 0 6px}
 .sensitivity-card h3{margin:18px 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--label-color)}
 .sensitivity-card .fields{margin:4px 0 14px}
-.sensitivity-card .result-metrics{margin:12px 0}
 .sensitivity-card .tablewrap{margin-top:8px}
-.sensitivity-card #sensitivityStatus{min-height:20px}
+#sensitivityPriceStatus,#sensitivityAvailabilityStatus{min-height:20px}
+
+.sub-tabs{display:flex;gap:8px 22px;border-bottom:1px solid var(--rule-strong);margin:0 0 18px;min-width:0}
+.sub-tabs [role="tab"]{border:0;border-bottom:3px solid transparent;background:transparent;color:var(--ink-soft);font-weight:650;min-height:40px;padding:8px 2px;white-space:normal;font-size:13px;touch-action:manipulation}
+.sub-tabs [role="tab"][aria-selected="true"]{border-bottom-color:var(--accent);color:var(--accent)}
+.sub-tabs [role="tab"]:hover{background:var(--accent-tint);color:var(--accent)}
+.sensitivity-panel{min-width:0}
+.sensitivity-show-all{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.sensitivity-show-all input{accent-color:var(--accent)}
+.table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.status-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.status-badge.ok{background:var(--accent-tint);color:var(--accent)}
+.status-badge.error{background:var(--danger-bg);color:var(--danger)}
+.is-baseline{background:var(--accent-tint)}
+@media(max-width:620px){.sub-tabs{gap:8px;flex-wrap:wrap}.sub-tabs [role="tab"]{flex:1 1 42%;font-size:12px;padding:8px 3px}}
 
 .comparison-card{margin-top:16px}
 .comparison-card h3{margin:0 0 8px;font-size:14px;text-transform:uppercase;letter-spacing:.06em;color:var(--label-color)}
